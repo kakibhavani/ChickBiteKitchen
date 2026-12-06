@@ -292,7 +292,7 @@ if (!whatsappWindow) {
     return;
 }
 
-fetch("http://localhost:5000/api/orders", {
+fetch("https://chickbitekitchen.onrender.com/api/orders", {
     method: "POST",
     headers: {
         "Content-Type": "application/json"
@@ -406,7 +406,7 @@ function trackCustomerOrder() {
 
     result.textContent = "Checking your order...";
 
-    fetch(`http://localhost:5000/api/track-order/${encodeURIComponent(orderId)}`)
+    fetch(`https://chickbitekitchen.onrender.com/api/track-order/${encodeURIComponent(orderId)}`)
         .then(response => {
             if (!response.ok) {
                 throw new Error("Order not found");
