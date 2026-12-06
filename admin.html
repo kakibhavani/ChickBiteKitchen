@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChickBite Kitchen - Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🍗 ChickBite Kitchen</h1>
+        <p>Admin Dashboard</p>
+    </header>
+
+    <main class="admin-container">
+        <div class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Orders</h3>
+        <p id="totalOrders">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Orders</h3>
+        <p id="pendingOrders">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Preparing Orders</h3>
+        <p id="preparingOrders">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Delivered Orders</h3>
+        <p id="deliveredOrders">0</p>
+    </div>
+
+</div>
+        <h2>Customer Orders</h2>
+
+        <button onclick="loadOrders()">Refresh Orders</button>
+
+        <div id="ordersContainer">
+            Loading orders...
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
