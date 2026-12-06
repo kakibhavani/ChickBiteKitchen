@@ -4,49 +4,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChickBite Kitchen - Admin</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-    <header>
-        <h1>🍗 ChickBite Kitchen</h1>
-        <p>Admin Dashboard</p>
+    <title>ChickBite Kitchen | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-dashboard-page">
+
+    <header class="admin-topbar">
+
+        <div class="admin-brand">
+            <div class="admin-brand-icon">🍗</div>
+
+            <div>
+                <h1>ChickBite <span>Kitchen</span></h1>
+                <p>ADMIN CONTROL CENTER</p>
+            </div>
+        </div>
+
+        <div class="admin-live-status">
+            <span></span>
+            Live Dashboard
+        </div>
+
     </header>
 
     <main class="admin-container">
-        <div class="dashboard-stats">
 
-    <div class="stat-card">
-        <h3>Total Orders</h3>
-        <p id="totalOrders">0</p>
-    </div>
+        <section class="dashboard-welcome">
 
-    <div class="stat-card">
-        <h3>Pending Orders</h3>
-        <p id="pendingOrders">0</p>
-    </div>
+            <div>
+                <span class="admin-dashboard-label">OVERVIEW</span>
+                <h2>Welcome Back, Admin 👋</h2>
+                <p>Manage your customer orders and kitchen activity.</p>
+            </div>
 
-    <div class="stat-card">
-        <h3>Preparing Orders</h3>
-        <p id="preparingOrders">0</p>
-    </div>
+            <button class="admin-refresh-btn" onclick="loadOrders()">
+                ↻ Refresh Orders
+            </button>
 
-    <div class="stat-card">
-        <h3>Delivered Orders</h3>
-        <p id="deliveredOrders">0</p>
-    </div>
+        </section>
 
-</div>
-        <h2>Customer Orders</h2>
+        <!-- DASHBOARD STATISTICS -->
 
-        <button onclick="loadOrders()">Refresh Orders</button>
+        <section class="dashboard-stats">
 
-        <div id="ordersContainer">
-            Loading orders...
-        </div>
+            <div class="stat-card stat-total">
+                <div class="stat-icon">📦</div>
+                <h3>Total Orders</h3>
+                <p id="totalOrders">0</p>
+                <small>All customer orders</small>
+            </div>
+
+            <div class="stat-card stat-pending">
+                <div class="stat-icon">⏳</div>
+                <h3>Pending Orders</h3>
+                <p id="pendingOrders">0</p>
+                <small>Waiting for action</small>
+            </div>
+
+            <div class="stat-card stat-preparing">
+                <div class="stat-icon">👨‍🍳</div>
+                <h3>Preparing Orders</h3>
+                <p id="preparingOrders">0</p>
+                <small>Kitchen preparation</small>
+            </div>
+
+            <div class="stat-card stat-delivered">
+                <div class="stat-icon">✅</div>
+                <h3>Delivered Orders</h3>
+                <p id="deliveredOrders">0</p>
+                <small>Successfully completed</small>
+            </div>
+
+        </section>
+
+        <!-- CUSTOMER ORDERS -->
+
+        <section class="admin-orders-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <span class="admin-dashboard-label">ORDER MANAGEMENT</span>
+                    <h2>Customer Orders</h2>
+                    <p>View and manage incoming food orders.</p>
+                </div>
+
+                <div class="orders-heading-icon">🛍️</div>
+            </div>
+
+            <div id="ordersContainer" class="orders-container">
+                <div class="orders-loading">
+                    <span>🍗</span>
+                    Loading customer orders...
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="admin-dashboard-footer">
+            <span>🍗 ChickBite Kitchen</span>
+            <p>One Bite. Full Spice! © 2026</p>
+        </footer>
+
     </main>
 
     <script src="admin.js"></script>
+
 </body>
 </html>
+

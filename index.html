@@ -4,101 +4,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChickBite Kitchen | One Bite. Full Spice!</title>
-    <meta name="description" content="Enjoy spicy Andhra-style chicken soup, rolls and wings at ChickBite Kitchen.">
+
+    <title>ChickBite Kitchen | Spicy Andhra-Style Chicken</title>
+
+    <meta name="description" content="Order delicious Andhra-style chicken soup, rolls and wings from ChickBite Kitchen in Anakapalli.">
+
+    <meta property="og:title" content="ChickBite Kitchen | One Bite. Full Spice!">
+    <meta property="og:description" content="Fresh, spicy Andhra-style chicken favourites. Order now!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chickbitekitchen-1.onrender.com/">
+
     <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <header class="navbar">
-        <a href="#" class="logo">
-            <span class="logo-icon">🍗</span>
-            <span>ChickBite <b>Kitchen</b></span>
-        </a>
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#home" class="logo">
+        <span class="logo-icon">🍗</span>
+        <span>ChickBite <b>Kitchen</b></span>
+    </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+    </button>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#menu">Our Menu</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#cart">My Cart</a>
+        <a href="#orderTracking">Track Order</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-        <a href="#menu" class="nav-order">Order Now <span>↗</span></a>
-    </header>
+    <a href="#menu" class="nav-order">
+        Order Now <span>↗</span>
+    </a>
+</header>
 
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <span class="eyebrow">🔥 AUTHENTIC ANDHRA SPICE</span>
-                <h1>One Bite.<br><span>Full Spice!</span></h1>
-                <p>
-                    Craving something spicy? Experience the delicious
-                    taste of Andhra-style chicken soup, rolls and wings.
-                    Freshly prepared with love!
-                </p>
+<main>
 
-                <div class="hero-buttons">
-                    <a href="#menu" class="primary-btn">Explore Menu <span>→</span></a>
-                    <a href="#about" class="secondary-btn">Discover Us</a>
-                </div>
+<!-- HERO SECTION -->
+<section class="hero" id="home">
 
-                <div class="hero-note">
-                    <span>🌶️</span> Made for spice lovers
-                    <span class="note-divider">|</span>
-                    Freshly prepared
-                </div>
+    <div class="hero-content">
+
+        <span class="eyebrow">🔥 AUTHENTIC ANDHRA SPICE</span>
+
+        <h1>
+            One Bite.<br>
+            <span>Full Spice!</span>
+        </h1>
+
+        <p>
+            Craving something spicy? Experience the delicious taste
+            of Andhra-style chicken soup, rolls and wings.
+            Freshly prepared with love!
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#menu" class="primary-btn">
+                Explore Menu <span>→</span>
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                Discover Us
+            </a>
+        </div>
+
+        <div class="hero-note">
+            <span>🌶️</span>
+            Made for spice lovers
+            <span class="note-divider">|</span>
+            Freshly prepared
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="food-image">
+            <img
+                src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=1000&q=85"
+                alt="Spicy chicken wings"
+            >
+        </div>
+
+        <div class="floating-tag">
+            <span>🔥</span>
+            <div>
+                <strong>Spicy & Tasty</strong>
+                <small>Andhra Style</small>
             </div>
+        </div>
 
-            <div class="hero-visual">
-                <div class="food-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=1000&q=85"
-                        alt="Delicious spicy chicken wings"
-                    >
-                </div>
-                <div class="floating-tag">
-                    <span>🔥</span>
-                    <div>
-                        <strong>Spicy & Tasty</strong>
-                        <small>Andhra Style</small>
-                    </div>
-                </div>
-            </div>
+    </div>
 
-            <div class="hero-decoration">CHICKBITE</div>
-        </section>
+    <div class="hero-decoration">CHICKBITE</div>
 
-        <section class="features" id="about">
-            <div class="feature">
-                <span>🍗</span>
-                <div>
-                    <h3>Freshly Prepared</h3>
-                    <p>Made fresh for every order</p>
-                </div>
-            </div>
-            <div class="feature">
-                <span>🌶️</span>
-                <div>
-                    <h3>Andhra Spice</h3>
-                    <p>Bold and authentic flavours</p>
-                </div>
-            </div>
-            <div class="feature">
-                <span>❤️</span>
-                <div>
-                    <h3>Made with Love</h3>
-                    <p>Quality in every bite</p>
-                </div>
-            </div>
-        </section>
+</section>
 
-        
+<!-- FEATURES -->
+<section class="features" id="about">
+
+    <div class="feature">
+        <span>🍗</span>
+        <div>
+            <h3>Freshly Prepared</h3>
+            <p>Made fresh for every order</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <span>🌶️</span>
+        <div>
+            <h3>Andhra Spice</h3>
+            <p>Bold and authentic flavours</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <span>❤️</span>
+        <div>
+            <h3>Made with Love</h3>
+            <p>Quality in every bite</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- MENU SECTION -->
 <section class="menu-section" id="menu">
+
     <div class="section-heading">
         <span class="eyebrow">MADE WITH ANDHRA SPICE</span>
         <h2>Explore Our <span>Menu</span></h2>
@@ -106,16 +150,31 @@
     </div>
 
     <div class="menu-categories">
-        <button class="category-btn active" data-category="All">All Items</button>
-        <button class="category-btn" data-category="Soup">Chicken Soup</button>
-        <button class="category-btn" data-category="Rolls">Chicken Rolls</button>
-        <button class="category-btn" data-category="Wings">Chicken Wings</button>
+        <button class="category-btn active" data-category="All">
+            All Items
+        </button>
+
+        <button class="category-btn" data-category="Soup">
+            Chicken Soup
+        </button>
+
+        <button class="category-btn" data-category="Rolls">
+            Chicken Rolls
+        </button>
+
+        <button class="category-btn" data-category="Wings">
+            Chicken Wings
+        </button>
     </div>
 
+    <!-- Products loaded from script.js -->
     <div class="menu-cards" id="menuCards"></div>
+
 </section>
 
+<!-- CART SECTION -->
 <section class="cart-section" id="cart">
+
     <div class="section-heading">
         <span class="eyebrow">YOUR FOOD SELECTION</span>
         <h2>My <span>Cart</span></h2>
@@ -123,177 +182,229 @@
     </div>
 
     <div class="cart-container">
+
         <div id="cartItems">
-            <p class="empty-cart">Your cart is empty. Add something delicious! 🍗</p>
+            <p class="empty-cart">
+                Your cart is empty. Add something delicious! 🍗
+            </p>
         </div>
 
         <div class="cart-summary">
+
             <div class="total-row">
                 <span>Subtotal</span>
                 <strong id="cartTotal">₹0</strong>
             </div>
+
             <div class="total-row">
-    <span>Delivery Charge</span>
-    <strong id="deliveryTotal">₹0</strong>
-</div>
+                <span>Delivery Charge</span>
+                <strong id="deliveryTotal">₹0</strong>
+            </div>
 
-<div class="total-row final-total">
-    <span>Grand Total</span>
-    <strong id="grandTotal">₹0</strong>
-</div>
-            <!-- Customer Checkout Form -->
-<div class="checkout-form" id="checkoutForm" hidden>
-    <h2>Delivery Details</h2>
-    <p>Please enter your details to place your order.</p>
+            <div class="total-row final-total">
+                <span>Grand Total</span>
+                <strong id="grandTotal">₹0</strong>
+            </div>
 
-    <div class="form-group">
-        <label for="customerName">Your Name</label>
-        <input type="text" id="customerName"
-               placeholder="Enter your name">
-    </div>
-
-    <div class="form-group">
-        <label for="customerPhone">Mobile Number</label>
-        <input type="tel" id="customerPhone"
-               placeholder="Enter 10-digit mobile number">
-    </div>
-
-    <div class="form-group">
-        <label for="customerAddress">Delivery Address</label>
-        <textarea id="customerAddress"
-                  placeholder="Enter your complete delivery address"></textarea>
-    </div>
-    <button type="button" id="getLocationBtn">
-    📍 Use My Current Location
-</button>
-
-<p id="locationStatus"></p>
-    <!-- DELIVERY DISTANCE -->
-<div class="form-group">
-    <label for="deliveryDistance">
-        Select Your Delivery Distance
-    </label>
-
-    <select id="deliveryDistance">
-        <option value="">Select Distance</option>
-        <option value="2">0–3 KM</option>
-        <option value="4">3–5 KM</option>
-        <option value="7">5–10 KM</option>
-        <option value="11">Above 10 KM</option>
-    </select>
-
-    <p id="deliveryMessage"></p>
-</div>
-</div>
-
-    
-<!-- PAYMENT SELECTION -->
-<div class="form-group payment-group">
-    <label>Select Payment Method</label>
-
-    <div class="payment-option">
-        <label>
-            <input type="radio"
-                   name="paymentMethod"
-                   value="COD" checked>
-            💵 Cash on Delivery
-        </label>
-    </div>
-
-    <div class="payment-option">
-        <label>
-            <input type="radio"
-                   name="paymentMethod"
-                   value="UPI">
-            📱 UPI Payment (Google Pay / PhonePe)
-        </label>
-    </div>
-
-    <p class="payment-note">
-        UPI payment instructions will be available soon.
-    </p>
-</div>
-
-<button type="button" class="checkout-btn"
-        id="sendOrderBtn">
-    Confirm Order on WhatsApp →
-</button>
-   
-</div>
             <button class="checkout-btn" id="checkoutBtn">
                 Continue to Order →
             </button>
-            <p class="cart-note">Delivery charges, if applicable, will be confirmed before ordering.</p>
-        </div>
-    </div>
-</section>
-</main>
 
+            <p class="cart-note">
+                Delivery charges depend on your delivery distance.
+            </p>
 
-            <div class="menu-cards">
-                <article class="menu-card">
-                    <div class="menu-emoji">🍲</div>
-                    <span class="menu-label">HOT & COMFORTING</span>
-                    <h3>Chicken Soup</h3>
-                    <p>Warm, flavourful and perfectly spiced chicken soup.</p>
-                    <a href="#contact">Order soon <span>→</span></a>
-                </article>
+            <!-- CHECKOUT FORM -->
+            <div class="checkout-form" id="checkoutForm" hidden>
 
-                <article class="menu-card featured-card">
-                    <div class="menu-emoji">🌯</div>
-                    <span class="menu-label">CUSTOMER FAVOURITE</span>
-                    <h3>Chicken Rolls</h3>
-                    <p>Juicy chicken filling wrapped in a delicious roll.</p>
-                    <a href="#contact">Order soon <span>→</span></a>
-                </article>
+                <h2>Delivery Details</h2>
+                <p>Please enter your details to place your order.</p>
 
-                <article class="menu-card">
-                    <div class="menu-emoji">🍗</div>
-                    <span class="menu-label">EXTRA CRUNCHY</span>
-                    <h3>Chicken Wings</h3>
-                    <p>Spicy, crispy and packed with irresistible flavour.</p>
-                    <a href="#contact">Order soon <span>→</span></a>
-                </article>
+                <div class="form-group">
+                    <label for="customerName">Your Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        placeholder="Enter 10-digit mobile number"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAddress">Delivery Address</label>
+                    <textarea
+                        id="customerAddress"
+                        placeholder="Enter your complete delivery address"
+                    ></textarea>
+                </div>
+
+                <button type="button" id="getLocationBtn">
+                    📍 Use My Current Location
+                </button>
+
+                <p id="locationStatus"></p>
+
+                <!-- DELIVERY DISTANCE -->
+                <div class="form-group">
+
+                    <label for="deliveryDistance">
+                        Select Your Delivery Distance
+                    </label>
+
+                    <select id="deliveryDistance">
+                        <option value="">Select Distance</option>
+                        <option value="2">0–3 KM</option>
+                        <option value="4">3–5 KM</option>
+                        <option value="7">5–10 KM</option>
+                        <option value="11">Above 10 KM</option>
+                    </select>
+
+                    <p id="deliveryMessage"></p>
+
+                </div>
+
+                <!-- PAYMENT -->
+                <div class="form-group payment-group">
+
+                    <label>Select Payment Method</label>
+
+                    <div class="payment-option">
+                        <label>
+                            <input
+                                type="radio"
+                                name="paymentMethod"
+                                value="COD"
+                                checked
+                            >
+                            💵 Cash on Delivery
+                        </label>
+                    </div>
+
+                    <div class="payment-option">
+                        <label>
+                            <input
+                                type="radio"
+                                name="paymentMethod"
+                                value="UPI"
+                            >
+                            📱 UPI Payment (Google Pay / PhonePe)
+                        </label>
+                    </div>
+
+                    <p class="payment-note">
+                        UPI payment instructions will be available soon.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="checkout-btn"
+                    id="sendOrderBtn"
+                >
+                    Confirm Order on WhatsApp →
+                </button>
+
             </div>
-        </section>
 
-        <section class="contact-section" id="contact">
-            <span class="eyebrow">YOUR CRAVINGS, OUR PASSION</span>
-            <h2>Ready for a <span>Spicy Bite?</span></h2>
-            <p>ChickBite Kitchen is getting ready to serve you!</p>
-            <a href="#menu" class="primary-btn">Explore Our Menu →</a>
-        </section>
-    </main>
+        </div>
 
-    <footer>
-        <a href="#" class="logo">
-            <span class="logo-icon">🍗</span>
-            <span>ChickBite <b>Kitchen</b></span>
-        </a>
-        <p>© 2026 ChickBite Kitchen. One Bite. Full Spice!</p>
-    </footer>
+    </div>
 
-    <script src="script.js"></script>
+</section>
 
-<!-- Customer Order Tracking -->
+<!-- ORDER TRACKING -->
 <section id="orderTracking" class="order-tracking">
-    <h2>Track Your Order 🍗</h2>
+
+    <span class="eyebrow">ORDER UPDATES</span>
+
+    <h2>Track Your <span>Order</span> 🍗</h2>
+
     <p>Enter your Order ID to check your order status.</p>
 
     <div class="tracking-form">
+
         <input
             type="number"
             id="trackingOrderId"
             placeholder="Enter Order ID"
         >
 
-        <button type="button" onclick="trackCustomerOrder()">
+        <button
+            type="button"
+            onclick="trackCustomerOrder()"
+        >
             Track Order
         </button>
+
     </div>
 
     <div id="trackingResult"></div>
+
 </section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+
+    <span class="eyebrow">YOUR CRAVINGS, OUR PASSION</span>
+
+    <h2>Ready for a <span>Spicy Bite?</span></h2>
+
+    <p>
+        Fresh and spicy Andhra-style chicken, made with love!
+        Order from ChickBite Kitchen.
+    </p>
+
+    <a href="#menu" class="primary-btn">
+        Explore Our Menu →
+    </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+    <a href="#home" class="logo">
+        <span class="logo-icon">🍗</span>
+        <span>ChickBite <b>Kitchen</b></span>
+    </a>
+
+    <p>© 2026 ChickBite Kitchen. One Bite. Full Spice!</p>
+
+</footer>
+
+<!-- FLOATING QUICK ACTIONS -->
+<div class="floating-actions">
+
+    <a href="#cart" class="floating-cart" aria-label="Go to cart">
+        🛒
+        <span>Cart</span>
+    </a>
+
+    <a
+        href="https://wa.me/917780277850"
+        class="floating-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact ChickBite Kitchen on WhatsApp"
+    >
+        💬
+    </a>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
+

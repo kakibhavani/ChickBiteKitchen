@@ -11,11 +11,15 @@ function loadOrders() {
     const ordersContainer = document.getElementById("ordersContainer");
 
     if (!ordersContainer) {
-        console.error("ordersContainer element not found in admin.html");
+        console.error("ordersContainer element not found");
         return;
     }
 
-    ordersContainer.innerHTML = "Loading orders...";
+    ordersContainer.innerHTML = `
+        <div class="orders-loading">
+            🍗 Loading customer orders...
+        </div>
+    `;
 
     fetch(`${API_URL}/orders`, {
         method: "GET",
@@ -40,7 +44,12 @@ function loadOrders() {
         updateDashboardCounts(orders);
 
         if (orders.length === 0) {
-            ordersContainer.innerHTML = "<p>No orders found.</p>";
+            ordersContainer.innerHTML = `
+                <div class="orders-loading">
+                    <span>📦</span>
+                    No customer orders found.
+                </div>
+            `;
             return;
         }
 
@@ -51,57 +60,117 @@ function loadOrders() {
             orderCard.className = "order-card";
 
             const status = order.order_status || "Pending";
-let itemsHTML = "";
+            const safeStatus = escapeHTML(status);
 
-try {
-    const items = typeof order.items === "string"
-        ? JSON.parse(order.items)
-        : order.items;
+            let itemsHTML = "";
 
-    itemsHTML = items.map(item => `
-        <p>
-            ${item.name} × ${item.quantity} - ₹${item.price * item.quantity}
-        </p>
-    `).join("");
+            try {
+                const items = typeof order.items === "string"
+                    ? JSON.parse(order.items)
+                    : order.items;
 
-} catch (error) {
-    itemsHTML = order.items || "";
-}
+                if (Array.isArray(items)) {
+                    itemsHTML = items.map(item => `
+                        <div class="admin-order-item">
+                            <span>${escapeHTML(item.name || "Food Item")} × ${Number(item.quantity || 0)}</span>
+                            <strong>₹${(Number(item.price || 0) * Number(item.quantity || 0)).toFixed(2)}</strong>
+                        </div>
+                    `).join("");
+                } else {
+                    itemsHTML = `<p>${escapeHTML(order.items || "No item details")}</p>`;
+                }
+
+            } catch (error) {
+                itemsHTML = `<p>${escapeHTML(order.items || "No item details")}</p>`;
+            }
+
+            const orderId = Number(order.id);
+            const phone = String(order.customer_phone || "");
+
+            orderCard.dataset.phone = phone;
+
             orderCard.innerHTML = `
-                <h3>Order #${order.id}</h3>
+                <div class="order-card-top">
 
-                <p><strong>Customer:</strong> ${escapeHTML(order.customer_name || "")}</p>
+                    <div>
+                        <span class="order-label">CUSTOMER ORDER</span>
+                        <h3>Order #${orderId}</h3>
+                    </div>
 
-                <p><strong>Mobile:</strong> ${escapeHTML(order.customer_phone || "")}</p>
+                    <span class="order-status-badge">
+                        ${safeStatus}
+                    </span>
 
-                <p><strong>Address:</strong> ${escapeHTML(order.customer_address || "")}</p>
+                </div>
 
-                <p><strong>Items:</strong></p>
-${itemsHTML}
+                <div class="order-customer-details">
 
-                <p><strong>Total:</strong> ₹${Number(order.total_amount || 0).toFixed(2)}</p>
+                    <div class="order-detail">
+                        <span>👤 Customer Name</span>
+                        <strong>${escapeHTML(order.customer_name || "N/A")}</strong>
+                    </div>
 
-                <p><strong>Payment:</strong> ${escapeHTML(order.payment_method || "")}</p>
+                    <div class="order-detail">
+                        <span>📱 Mobile Number</span>
+                        <strong>${escapeHTML(phone || "N/A")}</strong>
+                    </div>
 
-                <p><strong>Status:</strong></p>
+                    <div class="order-detail address-detail">
+                        <span>📍 Delivery Address</span>
+                        <strong>${escapeHTML(order.customer_address || "N/A")}</strong>
+                    </div>
 
-                <select class="order-status">
-                    <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
-                    <option value="Preparing" ${status === "Preparing" ? "selected" : ""}>Preparing</option>
-                    <option value="Out for Delivery" ${status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
-                    <option value="Delivered" ${status === "Delivered" ? "selected" : ""}>Delivered</option>
-                    <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
-                </select>
+                </div>
 
-                <button onclick="updateOrderStatus(${Number(order.id)}, this)">
-                    Update Status
-                </button>
+                <div class="admin-order-items">
 
-                <button onclick="sendStatusWhatsApp('${escapeHTML(String(order.customer_phone || ""))}', ${Number(order.id)}, this)">
-                    Send WhatsApp Update
-                </button>
+                    <h4>🍗 Ordered Items</h4>
 
-                <hr>
+                    ${itemsHTML}
+
+                </div>
+
+                <div class="order-payment-details">
+
+                    <div>
+                        <span>Payment Method</span>
+                        <strong>${escapeHTML(order.payment_method || "N/A")}</strong>
+                    </div>
+
+                    <div class="order-total">
+                        <span>Total Amount</span>
+                        <strong>₹${Number(order.total_amount || 0).toFixed(2)}</strong>
+                    </div>
+
+                </div>
+
+                <div class="order-status-control">
+
+                    <label>Update Order Status</label>
+
+                    <select class="order-status">
+                        <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
+                        <option value="Preparing" ${status === "Preparing" ? "selected" : ""}>Preparing</option>
+                        <option value="Out for Delivery" ${status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+                        <option value="Delivered" ${status === "Delivered" ? "selected" : ""}>Delivered</option>
+                        <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                    </select>
+
+                </div>
+
+                <div class="order-action-buttons">
+
+                    <button class="update-order-btn"
+                        onclick="updateOrderStatus(${orderId}, this)">
+                        ✓ Update Status
+                    </button>
+
+                    <button class="whatsapp-order-btn"
+                        onclick="sendStatusWhatsApp(this.closest('.order-card').dataset.phone, ${orderId}, this)">
+                        💬 WhatsApp Update
+                    </button>
+
+                </div>
             `;
 
             ordersContainer.appendChild(orderCard);
@@ -109,17 +178,30 @@ ${itemsHTML}
     })
     .catch(error => {
         console.error("Load Orders Error:", error);
-        ordersContainer.innerHTML =
-            "<p>Unable to load orders. Please check backend and login.</p>";
+
+        ordersContainer.innerHTML = `
+            <div class="orders-loading">
+                Unable to load orders. Please check backend and login.
+            </div>
+        `;
     });
 }
 
-// Update dashboard counts
+// Update dashboard statistics
 function updateDashboardCounts(orders) {
     const total = orders.length;
-    const pending = orders.filter(order => (order.order_status || "Pending") === "Pending").length;
-    const preparing = orders.filter(order => order.order_status === "Preparing").length;
-    const delivered = orders.filter(order => order.order_status === "Delivered").length;
+
+    const pending = orders.filter(order =>
+        (order.order_status || "Pending") === "Pending"
+    ).length;
+
+    const preparing = orders.filter(order =>
+        order.order_status === "Preparing"
+    ).length;
+
+    const delivered = orders.filter(order =>
+        order.order_status === "Delivered"
+    ).length;
 
     const totalElement = document.getElementById("totalOrders");
     const pendingElement = document.getElementById("pendingOrders");
@@ -137,6 +219,9 @@ function updateOrderStatus(orderId, button) {
     const orderCard = button.closest(".order-card");
     const statusSelect = orderCard.querySelector(".order-status");
     const newStatus = statusSelect.value;
+
+    button.disabled = true;
+    button.textContent = "Updating...";
 
     fetch(`${API_URL}/orders/${orderId}`, {
         method: "PUT",
@@ -161,10 +246,12 @@ function updateOrderStatus(orderId, button) {
     .catch(error => {
         console.error("Update Status Error:", error);
         alert("Unable to update order status. Please check backend.");
+        button.disabled = false;
+        button.textContent = "✓ Update Status";
     });
 }
 
-// Prepare WhatsApp status message
+// Send WhatsApp status update
 function sendStatusWhatsApp(phone, orderId, button) {
     const orderCard = button.closest(".order-card");
     const status = orderCard.querySelector(".order-status").value;
@@ -195,7 +282,7 @@ function sendStatusWhatsApp(phone, orderId, button) {
     window.open(whatsappURL, "_blank");
 }
 
-// Prevent customer details from being interpreted as HTML
+// Escape HTML for customer-provided data
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => {
         const entities = {
