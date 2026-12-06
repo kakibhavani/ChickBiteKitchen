@@ -137,7 +137,95 @@ app.get("/api/orders", verifyAdminToken, (req, res) => {
         res.json(results);
     });
 });
+// ==========================================
+// CUSTOMER RATINGS & REVIEWS API
+// ==========================================
 
+app.post("/api/reviews", (req, res) => {
+
+    const {
+        customer_name,
+        product_id,
+        product_name,
+        rating,
+        review_text
+    } = req.body;
+
+    if (
+        !customer_name ||
+        !product_id ||
+        !product_name ||
+        !Number.isInteger(Number(rating)) ||
+        Number(rating) < 1 ||
+        Number(rating) > 5
+    ) {
+        return res.status(400).json({
+            message: "Please provide valid review details"
+        });
+    }
+
+    const sql = `
+        INSERT INTO reviews
+        (customer_name, product_id, product_name, rating, review_text)
+        VALUES (?, ?, ?, ?, ?)
+    `;
+
+    db.query(sql, [
+        customer_name.trim(),
+        Number(product_id),
+        product_name.trim(),
+        Number(rating),
+        review_text || ""
+    ], (err, result) => {
+
+        if (err) {
+            console.log("Review save failed:", err);
+
+            return res.status(500).json({
+                message: "Unable to save review"
+            });
+        }
+
+        res.status(201).json({
+            message: "Thank you! Your review was submitted successfully.",
+            reviewId: result.insertId
+        });
+
+    });
+
+});
+// GET CUSTOMER REVIEWS
+app.get("/api/reviews/:productId", (req, res) => {
+
+    const productId = Number(req.params.productId);
+
+    if (!Number.isInteger(productId) || productId <= 0) {
+        return res.status(400).json({
+            message: "Invalid product ID"
+        });
+    }
+
+    const sql = `
+        SELECT *
+        FROM reviews
+        WHERE product_id = ?
+        ORDER BY created_at DESC
+    `;
+
+    db.query(sql, [productId], (err, results) => {
+
+        if (err) {
+            console.log("Reviews fetch failed:", err);
+
+            return res.status(500).json({
+                message: "Unable to fetch reviews"
+            });
+        }
+
+        res.json(results);
+    });
+
+});
 // Customer Order Tracking API
 app.get("/api/track-order/:id", (req, res) => {
     const orderId = Number(req.params.id);

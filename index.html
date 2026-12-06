@@ -172,6 +172,74 @@
 
 </section>
 
+<!-- MY FAVORITES SECTION -->
+<section class="favorites-section" id="favorites">
+
+    <div class="section-heading">
+        <span class="eyebrow">YOUR FAVOURITE FOOD</span>
+        <h2>My <span>Favorites ❤️</span></h2>
+        <p>Your saved delicious choices in one place.</p>
+    </div>
+
+    <div class="menu-cards" id="favoriteCards">
+
+        <p class="empty-favorites">
+            No favourites yet! Tap the ❤️ on your favourite food.
+        </p>
+
+    </div>
+
+</section>
+<!-- RATINGS & REVIEWS SECTION -->
+<section class="reviews-section" id="reviews">
+
+    <div class="section-heading">
+        <span class="eyebrow">CUSTOMER FEEDBACK</span>
+        <h2>Ratings & <span>Reviews ⭐</span></h2>
+        <p>Share your ChickBite experience with us!</p>
+    </div>
+
+    <div class="review-form">
+
+        <h3>Write a Review</h3>
+
+        <input
+            type="text"
+            id="reviewName"
+            placeholder="Your Name"
+        >
+
+        <select id="reviewProduct">
+            <option value="">Select Food Item</option>
+        </select>
+
+        <label>Your Rating</label>
+
+        <select id="reviewRating">
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Average</option>
+            <option value="1">⭐ Poor</option>
+        </select>
+
+        <textarea
+            id="reviewText"
+            placeholder="Write your experience..."
+        ></textarea>
+
+        <button
+            type="button"
+            onclick="submitReview()"
+        >
+            Submit Review
+        </button>
+
+    </div>
+
+    <div id="reviewsList"></div>
+
+</section>
 <!-- CART SECTION -->
 <section class="cart-section" id="cart">
 

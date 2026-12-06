@@ -59,6 +59,47 @@ const products = [
     }
 ];
 
+// ==========================================
+// WISHLIST - SAVE FAVOURITE FOOD ITEMS
+// ==========================================
+
+let favoriteItems = [];
+
+try {
+    favoriteItems = JSON.parse(
+        localStorage.getItem("chickbiteFavorites") || "[]"
+    );
+} catch (error) {
+    favoriteItems = [];
+}
+
+function toggleFavorite(id, button) {
+
+    id = Number(id);
+
+    if (favoriteItems.includes(id)) {
+
+        favoriteItems = favoriteItems.filter(item => item !== id);
+
+        button.innerHTML = "♡";
+        button.classList.remove("active");
+
+    } else {
+
+        favoriteItems.push(id);
+
+        button.innerHTML = "♥";
+        button.classList.add("active");
+
+    }
+
+    localStorage.setItem(
+        "chickbiteFavorites",
+        JSON.stringify(favoriteItems)
+    );
+    displayMenu();
+}
+
 // GLOBAL CART DATA
 let cart = [];
 let deliveryCharge = 0;
@@ -81,9 +122,10 @@ const getLocationBtn = document.getElementById("getLocationBtn");
 const locationStatus = document.getElementById("locationStatus");
 
 
-// ==========================================
-// DISPLAY FOOD MENU
-// ==========================================
+
+ // ==========================================
+ // DISPLAY FOOD MENU
+ // ==========================================
 
 function displayMenu(category = "All") {
 
@@ -95,6 +137,89 @@ function displayMenu(category = "All") {
 
     menuCards.innerHTML = filteredProducts.map(item => `
         <article class="menu-card">
+
+            <button
+                class="favorite-btn ${favoriteItems.includes(Number(item.id)) ? "active" : ""}"
+                onclick="toggleFavorite(${item.id}, this)"
+                type="button"
+                aria-label="Add to favourites"
+            >
+                ${favoriteItems.includes(Number(item.id)) ? "♥" : "♡"}
+            </button>
+
+            <img
+                class="food-photo"
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+            >
+
+            <span class="menu-label">
+                ${item.category.toUpperCase()}
+            </span>
+
+            <h3>${item.name}</h3>
+
+            <p>${item.description}</p>
+
+            <div class="food-price-row">
+
+                <span class="food-price">
+                    ₹${item.price}
+                </span>
+
+                <button
+                    class="add-cart-btn"
+                    onclick="addToCart(${item.id})"
+                    type="button"
+                >
+                    + Add
+                </button>
+
+            </div>
+
+        </article>
+    `).join("");
+
+    renderFavorites();
+}
+
+
+
+/* ==========================================
+   DISPLAY MY FAVORITE FOOD ITEMS
+========================================== */
+
+function renderFavorites() {
+
+    const favoriteCards = document.getElementById("favoriteCards");
+
+    if (!favoriteCards) return;
+
+    const savedProducts = products.filter(item =>
+        favoriteItems.includes(Number(item.id))
+    );
+
+    if (savedProducts.length === 0) {
+
+        favoriteCards.innerHTML = `
+            <p class="empty-favorites">
+                No favourites yet! Tap the ❤️ on your favourite food.
+            </p>
+        `;
+
+        return;
+    }
+
+    favoriteCards.innerHTML = savedProducts.map(item => `
+        <article class="menu-card">
+
+            <button
+                class="favorite-btn active"
+                onclick="toggleFavorite(${item.id}, this)"
+                type="button"
+            >♥</button>
 
             <img
                 class="food-photo"
@@ -131,7 +256,6 @@ function displayMenu(category = "All") {
         </article>
     `).join("");
 }
-
 
 // ==========================================
 // CATEGORY FILTER
@@ -739,4 +863,147 @@ function trackCustomerOrder() {
 
 displayMenu();
 displayCart();
+// ==========================================
+// RATINGS & REVIEWS
+// ==========================================
 
+// Load food items into review dropdown
+function loadReviewProducts() {
+
+    const productSelect = document.getElementById("reviewProduct");
+
+    if (!productSelect) return;
+
+    productSelect.innerHTML = `
+        <option value="">Select Food Item</option>
+        ${products.map(item => `
+            <option value="${item.id}">
+                ${item.name}
+            </option>
+        `).join("")}
+    `;
+}
+
+// Submit customer review
+async function submitReview() {
+
+    const customerName = document.getElementById("reviewName").value.trim();
+    const productId = Number(document.getElementById("reviewProduct").value);
+    const rating = Number(document.getElementById("reviewRating").value);
+    const reviewText = document.getElementById("reviewText").value.trim();
+
+    const selectedProduct = products.find(item => Number(item.id) === productId);
+
+    if (!customerName || !selectedProduct) {
+        alert("Please enter your name and select a food item.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/reviews`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    customer_name: customerName,
+                    product_id: productId,
+                    product_name: selectedProduct.name,
+                    rating: rating,
+                    review_text: reviewText
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Review submission failed");
+        }
+
+        alert("Thank you! Your review submitted successfully ❤️");
+
+        document.getElementById("reviewName").value = "";
+        document.getElementById("reviewProduct").value = "";
+        document.getElementById("reviewText").value = "";
+
+        loadProductReviews(productId);
+
+    } catch (error) {
+
+        console.error("Review Error:", error);
+        alert("Unable to submit review. Please try again.");
+
+    }
+}
+
+// Display reviews for selected food
+async function loadProductReviews(productId) {
+
+    const reviewsList = document.getElementById("reviewsList");
+
+    if (!reviewsList) return;
+
+    reviewsList.innerHTML = "Loading reviews...";
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/reviews/${productId}`
+        );
+
+        const reviews = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Unable to load reviews");
+        }
+
+        if (reviews.length === 0) {
+            reviewsList.innerHTML = "<p>No reviews yet. Be the first!</p>";
+            return;
+        }
+
+        reviewsList.innerHTML = reviews.map(review => `
+            <article class="review-card">
+                <h3>${escapeReviewText(review.customer_name)}</h3>
+                <p class="review-stars">${"⭐".repeat(Number(review.rating))}</p>
+                <p>${escapeReviewText(review.review_text || "")}</p>
+                <small>${new Date(review.created_at).toLocaleDateString()}</small>
+            </article>
+        `).join("");
+
+    } catch (error) {
+
+        console.error("Load Reviews Error:", error);
+        reviewsList.innerHTML = "<p>Unable to load reviews.</p>";
+
+    }
+}
+
+// Prevent customer text from being treated as HTML
+function escapeReviewText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// Food selection change
+document.getElementById("reviewProduct")?.addEventListener("change", function () {
+
+    if (this.value) {
+        loadProductReviews(Number(this.value));
+    } else {
+        document.getElementById("reviewsList").innerHTML = "";
+    }
+
+});
+
+// Load review dropdown
+loadReviewProducts();
