@@ -2,17 +2,29 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2");
+const fs = require("fs");
+const path = require("path");
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
+    port: Number(process.env.DB_PORT || 4000),
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+
+    ssl: process.env.DB_HOST === "localhost"
+        ? undefined
+        : {
+            ca: fs.readFileSync(
+                path.join(__dirname, "tidb-ca.pem"),
+                "utf8"
+            )
+        }
 });
 
 db.connect((err) => {
     if (err) {
-        console.log("MySQL Connection Failed:", err.message);
+        console.log("Database Connection Failed:", err.message);
     } else {
         console.log("ChickBite Kitchen Database Connected Successfully!");
     }
