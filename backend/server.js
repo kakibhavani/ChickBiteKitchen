@@ -237,7 +237,7 @@ app.post("/api/orders", (req, res) => {
         });
     });
 });
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`ChickBite Kitchen server running on port ${PORT}`);
