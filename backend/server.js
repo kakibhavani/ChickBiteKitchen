@@ -5,7 +5,7 @@ const mysql = require("mysql2");
 const fs = require("fs");
 const path = require("path");
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     port: Number(process.env.DB_PORT || 4000),
@@ -19,15 +19,26 @@ const db = mysql.createConnection({
                 path.join(__dirname, "tidb-ca.pem"),
                 "utf8"
             )
-        }
+        },
+
+    waitForConnections: true,
+    connectionLimit: 5,
+    maxIdle: 2,
+    idleTimeout: 60000,
+    queueLimit: 0,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10000
 });
 
-db.connect((err) => {
+// Test database connection
+db.getConnection((err, connection) => {
     if (err) {
         console.log("Database Connection Failed:", err.message);
-    } else {
-        console.log("ChickBite Kitchen Database Connected Successfully!");
+        return;
     }
+
+    console.log("ChickBite Kitchen Database Connected Successfully!");
+    connection.release();
 });
 const app = express();
 app.use((req, res, next) => {
