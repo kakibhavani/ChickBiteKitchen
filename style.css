@@ -2395,3 +2395,180 @@ select:focus-visible {
     cursor: pointer;
     font-weight: 600;
 }
+
+/* =================================
+   CHICKBITE CART DRAWER
+================================= */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s ease;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 430px;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #151515;
+    color: #fff;
+    z-index: 9999;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(105%);
+    transition: transform 0.4s ease;
+    overflow-y: auto;
+    box-sizing: border-box;
+    border-left: 1px solid rgba(255, 140, 0, 0.3);
+}
+
+.cart-drawer.active {
+    transform: translateX(0);
+}
+
+.cart-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cart-drawer-header h2 {
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+.cart-drawer-header h2 span {
+    color: #ff8c00;
+}
+
+.close-cart-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #292929;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.cart-drawer-items {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+.cart-drawer-footer {
+    border-top: 1px solid #383838;
+    padding-top: 20px;
+}
+
+.cart-drawer .total-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 13px 0;
+}
+
+.cart-drawer .final-total {
+    font-size: 19px;
+    color: #ff8c00;
+}
+
+.cart-drawer .checkout-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.cart-drawer .checkout-form {
+    margin-top: 25px;
+}
+
+.cart-drawer .checkout-form input,
+.cart-drawer .checkout-form textarea,
+.cart-drawer .checkout-form select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.cart-open {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .cart-drawer {
+        width: 100%;
+        padding: 20px;
+    }
+}
+/* CART ITEM LAYOUT FIX */
+.cart-drawer .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #383838;
+}
+
+.cart-drawer .cart-item > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-drawer .cart-item h3 {
+    color: #fff;
+    font-size: 16px;
+    margin: 0 0 8px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+.cart-drawer .cart-item p {
+    color: #ff8c00;
+    font-size: 14px;
+    margin: 0;
+}
+
+.cart-drawer .quantity-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    min-width: 105px;
+}
+
+.cart-drawer .quantity-controls button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border: none;
+    border-radius: 8px;
+    background: #ff8c00;
+    color: #111;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cart-drawer .quantity-controls strong {
+    min-width: 18px;
+    text-align: center;
+    color: #fff;
+}

@@ -258,154 +258,133 @@
     </div>
 
 </section>
-<!-- CART SECTION -->
-<section class="cart-section" id="cart">
 
-    <div class="section-heading">
-        <span class="eyebrow">YOUR FOOD SELECTION</span>
-        <h2>My <span>Cart</span></h2>
-        <p>Review your delicious choices.</p>
-    </div>
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
 
-    <div class="cart-container">
+<aside class="cart-drawer" id="cartDrawer">
 
-        <div id="cartItems">
-            <p class="empty-cart">
-                Your cart is empty. Add something delicious! 🍗
-            </p>
+    <div class="cart-drawer-header">
+        <div>
+            <span class="eyebrow">YOUR FOOD SELECTION</span>
+            <h2>My <span>Cart</span> 🛒</h2>
         </div>
 
-        <div class="cart-summary">
+        <button type="button" id="closeCartBtn" class="close-cart-btn">
+            ×
+        </button>
+    </div>
 
-            <div class="total-row">
-                <span>Subtotal</span>
-                <strong id="cartTotal">₹0</strong>
+    <div id="cartItems" class="cart-drawer-items">
+        <p class="empty-cart">
+            Your cart is empty. Add something delicious! 🍗
+        </p>
+    </div>
+
+    <div class="cart-drawer-footer">
+
+        <div class="total-row">
+            <span>Subtotal</span>
+            <strong id="cartTotal">₹0</strong>
+        </div>
+
+        <div class="total-row">
+            <span>Delivery Charge</span>
+            <strong id="deliveryTotal">₹0</strong>
+        </div>
+
+        <div class="total-row final-total">
+            <span>Grand Total</span>
+            <strong id="grandTotal">₹0</strong>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn">
+            Proceed to Checkout →
+        </button>
+
+        <p class="cart-note">
+            Delivery charges depend on your delivery distance.
+        </p>
+
+        <!-- CHECKOUT FORM -->
+        <div class="checkout-form" id="checkoutForm" hidden>
+
+            <h2>Delivery Details</h2>
+            <p>Please enter your details to place your order.</p>
+
+            <div class="form-group">
+                <label for="customerName">Your Name</label>
+                <input type="text" id="customerName"
+                    placeholder="Enter your name">
             </div>
 
-            <div class="total-row">
-                <span>Delivery Charge</span>
-                <strong id="deliveryTotal">₹0</strong>
+            <div class="form-group">
+                <label for="customerPhone">Mobile Number</label>
+                <input type="tel" id="customerPhone"
+                    placeholder="Enter 10-digit mobile number">
             </div>
 
-            <div class="total-row final-total">
-                <span>Grand Total</span>
-                <strong id="grandTotal">₹0</strong>
+            <div class="form-group">
+                <label for="customerAddress">Delivery Address</label>
+                <textarea id="customerAddress"
+                    placeholder="Enter your complete delivery address"></textarea>
             </div>
 
-            <button class="checkout-btn" id="checkoutBtn">
-                Continue to Order →
+            <button type="button" id="getLocationBtn">
+                📍 Use My Current Location
             </button>
 
-            <p class="cart-note">
-                Delivery charges depend on your delivery distance.
-            </p>
+            <p id="locationStatus"></p>
 
-            <!-- CHECKOUT FORM -->
-            <div class="checkout-form" id="checkoutForm" hidden>
+            <div class="form-group">
+                <label for="deliveryDistance">
+                    Select Your Delivery Distance
+                </label>
 
-                <h2>Delivery Details</h2>
-                <p>Please enter your details to place your order.</p>
+                <select id="deliveryDistance">
+                    <option value="">Select Distance</option>
+                    <option value="2">0–3 KM</option>
+                    <option value="4">3–5 KM</option>
+                    <option value="7">5–10 KM</option>
+                    <option value="11">Above 10 KM</option>
+                </select>
 
-                <div class="form-group">
-                    <label for="customerName">Your Name</label>
-                    <input
-                        type="text"
-                        id="customerName"
-                        placeholder="Enter your name"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="customerPhone">Mobile Number</label>
-                    <input
-                        type="tel"
-                        id="customerPhone"
-                        placeholder="Enter 10-digit mobile number"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="customerAddress">Delivery Address</label>
-                    <textarea
-                        id="customerAddress"
-                        placeholder="Enter your complete delivery address"
-                    ></textarea>
-                </div>
-
-                <button type="button" id="getLocationBtn">
-                    📍 Use My Current Location
-                </button>
-
-                <p id="locationStatus"></p>
-
-                <!-- DELIVERY DISTANCE -->
-                <div class="form-group">
-
-                    <label for="deliveryDistance">
-                        Select Your Delivery Distance
-                    </label>
-
-                    <select id="deliveryDistance">
-                        <option value="">Select Distance</option>
-                        <option value="2">0–3 KM</option>
-                        <option value="4">3–5 KM</option>
-                        <option value="7">5–10 KM</option>
-                        <option value="11">Above 10 KM</option>
-                    </select>
-
-                    <p id="deliveryMessage"></p>
-
-                </div>
-
-                <!-- PAYMENT -->
-                <div class="form-group payment-group">
-
-                    <label>Select Payment Method</label>
-
-                    <div class="payment-option">
-                        <label>
-                            <input
-                                type="radio"
-                                name="paymentMethod"
-                                value="COD"
-                                checked
-                            >
-                            💵 Cash on Delivery
-                        </label>
-                    </div>
-
-                    <div class="payment-option">
-                        <label>
-                            <input
-                                type="radio"
-                                name="paymentMethod"
-                                value="UPI"
-                            >
-                            📱 UPI Payment (Google Pay / PhonePe)
-                        </label>
-                    </div>
-
-                    <p class="payment-note">
-                        UPI payment instructions will be available soon.
-                    </p>
-
-                </div>
-
-                <button
-                    type="button"
-                    class="checkout-btn"
-                    id="sendOrderBtn"
-                >
-                    Confirm Order on WhatsApp →
-                </button>
-
+                <p id="deliveryMessage"></p>
             </div>
+
+            <div class="form-group payment-group">
+                <label>Select Payment Method</label>
+
+                <div class="payment-option">
+                    <label>
+                        <input type="radio" name="paymentMethod"
+                            value="COD" checked>
+                        💵 Cash on Delivery
+                    </label>
+                </div>
+
+                <div class="payment-option">
+                    <label>
+                        <input type="radio" name="paymentMethod"
+                            value="UPI">
+                        📱 UPI Payment (Google Pay / PhonePe)
+                    </label>
+                </div>
+
+                <p class="payment-note">
+                    UPI payment instructions will be available soon.
+                </p>
+            </div>
+
+            <button type="button" class="checkout-btn" id="sendOrderBtn">
+                Confirm Order on WhatsApp →
+            </button>
 
         </div>
 
     </div>
 
-</section>
+</aside>
 
 <!-- ORDER TRACKING -->
 <section id="orderTracking" class="order-tracking">

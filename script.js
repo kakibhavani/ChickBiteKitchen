@@ -110,6 +110,9 @@ let customerLongitude = "";
 // HTML ELEMENTS
 const menuCards = document.getElementById("menuCards");
 const cartItems = document.getElementById("cartItems");
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeCartBtn = document.getElementById("closeCartBtn");
 const cartTotal = document.getElementById("cartTotal");
 
 const checkoutBtn = document.getElementById("checkoutBtn");
@@ -121,8 +124,37 @@ const deliveryMessage = document.getElementById("deliveryMessage");
 const getLocationBtn = document.getElementById("getLocationBtn");
 const locationStatus = document.getElementById("locationStatus");
 
+// CART DRAWER FUNCTIONS
+function openCartDrawer() {
+    if (!cartDrawer || !cartOverlay) return;
 
+    cartDrawer.classList.add("active");
+    cartOverlay.classList.add("active");
+    document.body.classList.add("cart-open");
+}
 
+function closeCartDrawer() {
+    if (!cartDrawer || !cartOverlay) return;
+
+    cartDrawer.classList.remove("active");
+    cartOverlay.classList.remove("active");
+    document.body.classList.remove("cart-open");
+}
+
+if (closeCartBtn) {
+    closeCartBtn.addEventListener("click", closeCartDrawer);
+}
+
+if (cartOverlay) {
+    cartOverlay.addEventListener("click", closeCartDrawer);
+}
+// OPEN CART FROM NAVBAR AND FLOATING CART LINKS
+document.querySelectorAll('a[href="#cart"]').forEach(link => {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+        openCartDrawer();
+    });
+});
  // ==========================================
  // DISPLAY FOOD MENU
  // ==========================================
@@ -308,7 +340,7 @@ function addToCart(id) {
     }
 
     displayCart();
-
+openCartDrawer();
 }
 
 
