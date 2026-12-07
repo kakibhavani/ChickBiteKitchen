@@ -4,7 +4,13 @@ const cors = require("cors");
 const mysql = require("mysql2");
 const fs = require("fs");
 const path = require("path");
+const webpush = require("web-push");
 
+webpush.setVapidDetails(
+    process.env.VAPID_SUBJECT,
+    process.env.VAPID_PUBLIC_KEY,
+    process.env.VAPID_PRIVATE_KEY
+);
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -29,7 +35,24 @@ const db = mysql.createPool({
     enableKeepAlive: true,
     keepAliveInitialDelay: 10000
 });
-
+// CREATE PUSH SUBSCRIPTIONS TABLE
+db.query(`
+    CREATE TABLE IF NOT EXISTS push_subscriptions (
+        id BIGINT AUTO_INCREMENT PRIMARY KEY,
+        order_id BIGINT NOT NULL,
+        endpoint TEXT NOT NULL,
+        p256dh VARCHAR(255) NOT NULL,
+        auth VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_order_id (order_id)
+    )
+`, (err) => {
+    if (err) {
+        console.log("Push Subscription Table Error:", err.message);
+    } else {
+        console.log("Push Subscription Table Ready!");
+    }
+});
 // Test database connection
 db.getConnection((err, connection) => {
     if (err) {
@@ -55,6 +78,47 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json());
+// SAVE CUSTOMER PUSH SUBSCRIPTION
+app.post("/api/push/subscribe", (req, res) => {
+    const { orderId, subscription } = req.body;
+
+    if (
+        !orderId ||
+        !subscription ||
+        !subscription.endpoint ||
+        !subscription.keys ||
+        !subscription.keys.p256dh ||
+        !subscription.keys.auth
+    ) {
+        return res.status(400).json({
+            message: "Invalid push subscription"
+        });
+    }
+
+    const sql = `
+        INSERT INTO push_subscriptions
+        (order_id, endpoint, p256dh, auth)
+        VALUES (?, ?, ?, ?)
+    `;
+
+    db.query(sql, [
+        orderId,
+        subscription.endpoint,
+        subscription.keys.p256dh,
+        subscription.keys.auth
+    ], (err) => {
+        if (err) {
+            console.log("Push Subscription Error:", err.message);
+            return res.status(500).json({
+                message: "Subscription save failed"
+            });
+        }
+
+        res.json({
+            message: "Push subscription saved successfully!"
+        });
+    });
+});
 app.get("/", (req, res) => {
     res.send("Welcome to ChickBite Kitchen Backend! 🍗");
 });
@@ -272,7 +336,7 @@ app.get("/api/track-order/:id", (req, res) => {
     });
 });
 
-// UPDATE CUSTOMER ORDER STATUS
+// UPDATE CUSTOMER ORDER STATUS + SEND PUSH NOTIFICATION
 app.put("/api/orders/:id", verifyAdminToken, (req, res) => {
     const orderId = req.params.id;
     const { order_status } = req.body;
@@ -307,12 +371,51 @@ app.put("/api/orders/:id", verifyAdminToken, (req, res) => {
             });
         }
 
-        res.json({
-            message: "Order status updated successfully!"
-        });
+        db.query(
+            "SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE order_id = ?",
+            [orderId],
+            async (subError, subscriptions) => {
+
+                if (subError) {
+                    console.log("Subscription Fetch Error:", subError);
+                } else {
+                    const payload = JSON.stringify({
+                        title: "ChickBite Kitchen 🍗",
+                        body: `Your Order #${orderId} is now ${order_status}!`,
+                        orderId: orderId,
+                        status: order_status
+                    });
+
+                    for (const sub of subscriptions) {
+                        try {
+                            await webpush.sendNotification({
+                                endpoint: sub.endpoint,
+                                keys: {
+                                    p256dh: sub.p256dh,
+                                    auth: sub.auth
+                                }
+                            }, payload);
+                        } catch (pushError) {
+                            console.log("Push Notification Error:", pushError.statusCode);
+
+                            if (pushError.statusCode === 404 ||
+                                pushError.statusCode === 410) {
+                                db.query(
+                                    "DELETE FROM push_subscriptions WHERE endpoint = ?",
+                                    [sub.endpoint]
+                                );
+                            }
+                        }
+                    }
+                }
+
+                res.json({
+                    message: "Order status updated successfully!"
+                });
+            }
+        );
     });
 });
-
 app.post("/api/orders", (req, res) => {
     const {
         customer_name,

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChickBite Kitchen | Admin Login</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-login-page">
+
+    <div class="admin-login-container">
+
+        <div class="admin-login-box">
+
+            <div class="admin-login-icon">🍗</div>
+
+            <span class="admin-welcome">WELCOME BACK</span>
+
+            <h1>ChickBite <span>Kitchen</span></h1>
+
+            <h2>Admin Portal</h2>
+
+            <p class="admin-login-subtitle">
+                Sign in to manage your kitchen
+            </p>
+
+            <form id="adminLoginForm">
+
+                <div class="admin-input-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="admin-input-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="admin-login-btn">
+                    Login to Dashboard
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <p id="loginMessage"></p>
+
+            <div class="admin-login-footer">
+                <span>🍗</span> ChickBite Kitchen
+                <p>Secure Admin Access</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../admin-login.js"></script>
+
+</body>
+</html>
+

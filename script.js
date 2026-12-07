@@ -6,7 +6,7 @@
 // WHATSAPP CONFIGURATION
 const whatsappNumber = "7780277850";
 const API_BASE_URL = "https://chickbitekitchen.onrender.com";
-
+const PUSH_PUBLIC_KEY = "BIo9QI8SHMOUcin_p3d-jwsv9tsKxWL22Hw2Sob1KbF8wx3YDrObWLlgSJ6CAbogmB08fNr4vRl5zI3NdOk-twQ";
 // FOOD MENU
 const products = [
     {
@@ -158,7 +158,9 @@ function displayMenu(category = "All") {
             <span class="menu-label">
                 ${item.category.toUpperCase()}
             </span>
-
+<div class="food-rating" id="rating-${item.id}">
+    ⭐ Loading rating...
+</div>
             <h3>${item.name}</h3>
 
             <p>${item.description}</p>
@@ -181,7 +183,9 @@ function displayMenu(category = "All") {
 
         </article>
     `).join("");
-
+products.forEach(item => {
+    loadFoodRating(item.id);
+});
     renderFavorites();
 }
 
@@ -800,8 +804,8 @@ if (sendOrderBtn) {
 // CUSTOMER ORDER TRACKING
 // ==========================================
 
-function trackCustomerOrder() {
 
+function trackCustomerOrder() {
     const trackingInput = document.getElementById("trackingOrderId");
     const result = document.getElementById("trackingResult");
 
@@ -810,51 +814,79 @@ function trackCustomerOrder() {
     const orderId = trackingInput.value.trim();
 
     if (!orderId || !/^\d+$/.test(orderId) || Number(orderId) <= 0) {
-
         result.textContent = "Please enter a valid Order ID.";
         return;
-
     }
 
     result.textContent = "Checking your order...";
 
-    fetch(
-        `${API_BASE_URL}/api/track-order/${encodeURIComponent(orderId)}`
-    )
+    fetch(`${API_BASE_URL}/api/track-order/${encodeURIComponent(orderId)}`)
+        .then(response => {
+            if (!response.ok) throw new Error("Order not found");
+            return response.json();
+        })
+        .then(order => {
+            localStorage.setItem("chickbiteTrackedOrderId", order.id);
 
-    .then(response => {
-
-        if (!response.ok) {
-            throw new Error("Order not found");
-        }
-
-        return response.json();
-
-    })
-
-    .then(order => {
-
-        const heading = document.createElement("h3");
-        heading.textContent = `Order #${order.id}`;
-
-        const status = document.createElement("p");
-        status.textContent =
-            `Current Status: ${order.order_status || "Pending"}`;
-
-        result.replaceChildren(heading, status);
-
-    })
-
-    .catch(error => {
-
-        console.error("Tracking Error:", error);
-
-        result.textContent =
-            "Order not found. Please check your Order ID.";
-
-    });
-
+            displayTrackedOrder(order, result, true);
+        })
+        .catch(error => {
+            console.error("Tracking Error:", error);
+            result.textContent = "Order not found. Please check your Order ID.";
+        });
 }
+
+function displayTrackedOrder(order, result, notify = true) {
+    const heading = document.createElement("h3");
+    heading.textContent = `Order #${order.id}`;
+
+    const status = document.createElement("p");
+    const currentStatus = order.order_status || "Pending";
+    status.textContent = `Current Status: ${currentStatus}`;
+
+    const statusKey = `chickbiteOrderStatus_${order.id}`;
+    const previousStatus = localStorage.getItem(statusKey);
+
+    if (notify && previousStatus && previousStatus !== currentStatus) {
+        addNotification(
+            "Order Status Updated! 🍗",
+            `Your Order #${order.id} status changed to: ${currentStatus}`
+        );
+    }
+
+    localStorage.setItem(statusKey, currentStatus);
+    result.replaceChildren(heading, status);
+}
+
+// AUTOMATIC ORDER STATUS CHECK
+let orderStatusCheckInProgress = false;
+
+function checkTrackedOrderStatus() {
+    const orderId = localStorage.getItem("chickbiteTrackedOrderId");
+    const result = document.getElementById("trackingResult");
+
+    if (!orderId || !result || orderStatusCheckInProgress) return;
+
+    orderStatusCheckInProgress = true;
+
+    fetch(`${API_BASE_URL}/api/track-order/${encodeURIComponent(orderId)}`)
+        .then(response => {
+            if (!response.ok) throw new Error("Unable to check order");
+            return response.json();
+        })
+        .then(order => {
+            displayTrackedOrder(order, result, true);
+        })
+        .catch(error => {
+            console.error("Automatic Order Check Error:", error);
+        })
+        .finally(() => {
+            orderStatusCheckInProgress = false;
+        });
+}
+
+setInterval(checkTrackedOrderStatus, 15000);
+
 
 
 // ==========================================
@@ -1007,3 +1039,189 @@ document.getElementById("reviewProduct")?.addEventListener("change", function ()
 
 // Load review dropdown
 loadReviewProducts();
+// LOAD AVERAGE FOOD RATING
+async function loadFoodRating(productId) {
+
+    const ratingElement = document.getElementById(
+        `rating-${productId}`
+    );
+
+    if (!ratingElement) return;
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/reviews/${productId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Rating fetch failed");
+        }
+
+        const reviews = await response.json();
+
+        if (reviews.length === 0) {
+            ratingElement.innerHTML = "⭐ No ratings yet";
+            return;
+        }
+
+        const total = reviews.reduce(
+            (sum, review) => sum + Number(review.rating), 0
+        );
+
+        const average = (total / reviews.length).toFixed(1);
+
+        ratingElement.innerHTML =
+            `⭐ ${average}/5 (${reviews.length} reviews)`;
+
+    } catch (error) {
+        console.error("Rating Error:", error);
+        ratingElement.innerHTML = "⭐ Rating unavailable";
+    }
+}
+// ==========================================
+// CHICKBITE NOTIFICATIONS
+// ==========================================
+
+function getNotifications() {
+    return JSON.parse(localStorage.getItem("chickbiteNotifications") || "[]");
+}
+
+function saveNotifications(notifications) {
+    localStorage.setItem("chickbiteNotifications", JSON.stringify(notifications));
+}
+
+function addNotification(title, message) {
+    const notifications = getNotifications();
+
+    notifications.unshift({
+        id: Date.now(),
+        title: title,
+        message: message,
+        date: new Date().toLocaleString(),
+        read: false
+    });
+
+    saveNotifications(notifications);
+    renderNotifications();
+}
+
+function renderNotifications() {
+    const container = document.getElementById("notificationsList");
+    const countElement = document.getElementById("notificationCount");
+
+    if (!container || !countElement) return;
+
+    const notifications = getNotifications();
+    const unreadCount = notifications.filter(item => !item.read).length;
+
+    countElement.textContent = unreadCount;
+
+    if (notifications.length === 0) {
+        container.innerHTML = "<p>No notifications yet!</p>";
+        return;
+    }
+
+    container.innerHTML = notifications.map(item => `
+        <div class="notification-card">
+            <h3>${escapeReviewText(item.title)}</h3>
+            <p>${escapeReviewText(item.message)}</p>
+            <small>${escapeReviewText(item.date)}</small>
+            ${item.read ? "" : `
+                <button type="button" onclick="markNotificationRead(${Number(item.id)})">
+                    Mark as Read
+                </button>
+            `}
+        </div>
+    `).join("");
+}
+
+function markNotificationRead(id) {
+    const notifications = getNotifications().map(item => ({
+        ...item,
+        read: item.id === id ? true : item.read
+    }));
+
+    saveNotifications(notifications);
+    renderNotifications();
+}
+
+// Load notifications when website opens
+renderNotifications();
+// TEMPORARY TEST NOTIFICATION
+if (getNotifications().length === 0) {
+    addNotification(
+        "Welcome to ChickBite Kitchen! 🍗",
+        "Thank you for visiting us. Enjoy our delicious Andhra-style chicken specials!"
+    );
+}
+// =====================================
+// CHICKBITE PUSH NOTIFICATIONS
+// =====================================
+
+VAPID_PRIVATE_KEY= "GzP9sSlvX4RudqNDFtEoOjfG_Szzl4UlH6Z1W6qWDb";I
+
+
+function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - base64String.length % 4) % 4);
+    const base64 = (base64String + padding)
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const rawData = atob(base64);
+    return Uint8Array.from(
+        [...rawData].map(char => char.charCodeAt(0))
+    );
+}
+
+async function enablePushNotifications() {
+    try {
+        const orderId = localStorage.getItem("chickbiteTrackedOrderId");
+
+        if (!orderId) {
+            alert("Please track your order first.");
+            return;
+        }
+
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+            alert("Push notifications are not supported in this browser.");
+            return;
+        }
+
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            alert("Please allow notifications in your browser.");
+            return;
+        }
+
+        const registration = await navigator.serviceWorker.register("/sw.js");
+
+        const subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(PUSH_PUBLIC_KEY)
+        });
+
+        const response = await fetch(`${API_BASE_URL}/api/push/subscribe`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                orderId,
+                subscription
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Subscription failed");
+        }
+
+        alert("Push Notifications Enabled Successfully! 🍗");
+
+    } catch (error) {
+        console.error("Push Notification Setup Error:", error);
+        alert("Unable to enable notifications. Please try again.");
+    }
+}

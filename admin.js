@@ -1,6 +1,5 @@
 
 const API_URL = "https://chickbitekitchen.onrender.com/api";
-
 // Load orders when dashboard opens
 document.addEventListener("DOMContentLoaded", () => {
     loadOrders();

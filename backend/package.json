@@ -1,4 +1,3 @@
-
 {
   "name": "chickbite-kitchen-backend",
   "version": "1.0.0",
@@ -14,6 +13,7 @@
     "dotenv": "^18.0.10",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.26.1"
+    "mysql2": "^3.26.1",
+    "web-push": "^4.0.0"
   }
 }

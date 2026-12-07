@@ -41,6 +41,10 @@
         <a href="#menu">Our Menu</a>
         <a href="#cart">My Cart</a>
         <a href="#orderTracking">Track Order</a>
+        <a href="#notifications" class="notification-link">
+    🔔 Notifications
+    <span id="notificationCount">0</span>
+</a>
         <a href="#contact">Contact</a>
     </nav>
 
@@ -240,6 +244,20 @@
     <div id="reviewsList"></div>
 
 </section>
+<!-- NOTIFICATIONS SECTION -->
+<section class="notifications-section" id="notifications">
+
+    <div class="section-heading">
+        <span class="eyebrow">STAY UPDATED</span>
+        <h2>My <span>Notifications 🔔</span></h2>
+        <p>Latest updates and special offers from ChickBite Kitchen.</p>
+    </div>
+
+    <div id="notificationsList">
+        <p>No new notifications yet!</p>
+    </div>
+
+</section>
 <!-- CART SECTION -->
 <section class="cart-section" id="cart">
 
@@ -416,7 +434,14 @@
     </div>
 
     <div id="trackingResult"></div>
-
+<button
+    type="button"
+    id="enablePushBtn"
+    onclick="enablePushNotifications()"
+    class="primary-btn"
+>
+    🔔 Enable Push Notifications
+</button>
 </section>
 
 <!-- CONTACT SECTION -->
