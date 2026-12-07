@@ -6,7 +6,7 @@
 // WHATSAPP CONFIGURATION
 const whatsappNumber = "7780277850";
 const API_BASE_URL = "https://chickbitekitchen.onrender.com";
-const PUSH_PUBLIC_KEY = "BIo9QI8SHMOUcin_p3d-jwsv9tsKxWL22Hw2Sob1KbF8wx3YDrObWLlgSJ6CAbogmB08fNr4vRl5zI3NdOk-twQ";
+const PUSH_PUBLIC_KEY = "BBBZEm8POzxm3hPIuGnJfUjHQvW6GhlLkVbGseh6RzpDRATmeRB5i_c-IEpA15pz-878kYHAB9HoxL9sWcOq8Xc";
 // FOOD MENU
 const products = [
     {
@@ -1158,7 +1158,6 @@ if (getNotifications().length === 0) {
 // CHICKBITE PUSH NOTIFICATIONS
 // =====================================
 
-VAPID_PRIVATE_KEY= "GzP9sSlvX4RudqNDFtEoOjfG_Szzl4UlH6Z1W6qWDb";I
 
 
 function urlBase64ToUint8Array(base64String) {
@@ -1195,7 +1194,11 @@ async function enablePushNotifications() {
         }
 
         const registration = await navigator.serviceWorker.register("/sw.js");
+const oldSubscription = await registration.pushManager.getSubscription();
 
+if (oldSubscription) {
+    await oldSubscription.unsubscribe();
+}
         const subscription = await registration.pushManager.subscribe({
             userVisibleOnly: true,
             applicationServerKey: urlBase64ToUint8Array(PUSH_PUBLIC_KEY)

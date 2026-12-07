@@ -95,29 +95,42 @@ app.post("/api/push/subscribe", (req, res) => {
         });
     }
 
-    const sql = `
-        INSERT INTO push_subscriptions
-        (order_id, endpoint, p256dh, auth)
-        VALUES (?, ?, ?, ?)
-    `;
-
-    db.query(sql, [
-        orderId,
-        subscription.endpoint,
-        subscription.keys.p256dh,
-        subscription.keys.auth
-    ], (err) => {
-        if (err) {
-            console.log("Push Subscription Error:", err.message);
+    db.query(
+    "DELETE FROM push_subscriptions WHERE order_id = ?",
+    [orderId],
+    (deleteErr) => {
+        if (deleteErr) {
+            console.log("Old Subscription Delete Error:", deleteErr.message);
             return res.status(500).json({
-                message: "Subscription save failed"
+                message: "Old subscription cleanup failed"
             });
         }
 
-        res.json({
-            message: "Push subscription saved successfully!"
+        const sql = `
+            INSERT INTO push_subscriptions
+            (order_id, endpoint, p256dh, auth)
+            VALUES (?, ?, ?, ?)
+        `;
+
+        db.query(sql, [
+            orderId,
+            subscription.endpoint,
+            subscription.keys.p256dh,
+            subscription.keys.auth
+        ], (err) => {
+            if (err) {
+                console.log("Push Subscription Error:", err.message);
+                return res.status(500).json({
+                    message: "Subscription save failed"
+                });
+            }
+
+            res.json({
+                message: "Push subscription saved successfully!"
+            });
         });
-    });
+    }
+);
 });
 app.get("/", (req, res) => {
     res.send("Welcome to ChickBite Kitchen Backend! 🍗");
