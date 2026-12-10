@@ -687,7 +687,45 @@ app.get("/api/track-order/:id", (req, res) => {
         res.json(results[0]);
     });
 });
+// UPDATE PAYMENT STATUS
+app.put("/api/orders/:id/payment", verifyAdminToken, (req, res) => {
+    const orderId = req.params.id;
+    const { payment_status } = req.body;
 
+    const allowedPaymentStatuses = [
+        "Pending",
+        "Verified",
+        "Rejected"
+    ];
+
+    if (!allowedPaymentStatuses.includes(payment_status)) {
+        return res.status(400).json({
+            message: "Invalid payment status"
+        });
+    }
+
+    const sql = "UPDATE orders SET payment_status = ? WHERE id = ?";
+
+    db.query(sql, [payment_status, orderId], (err, result) => {
+        if (err) {
+            console.log(err);
+            return res.status(500).json({
+                message: "Payment status update failed"
+            });
+        }
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        res.json({
+            success: true,
+            message: "Payment status updated successfully"
+        });
+    });
+});
 // UPDATE CUSTOMER ORDER STATUS + SEND PUSH NOTIFICATION
 app.put("/api/orders/:id", verifyAdminToken, (req, res) => {
     const orderId = req.params.id;

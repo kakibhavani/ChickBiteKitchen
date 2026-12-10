@@ -122,6 +122,7 @@ function loadOrders() {
             orderCard.className = "order-card";
 
             const status = order.order_status || "Pending";
+            const paymentStatus = order.payment_status || "Pending";
             const safeStatus = escapeHTML(status);
 
             let itemsHTML = "";
@@ -208,7 +209,22 @@ function loadOrders() {
                     </div>
 
                 </div>
+<div class="payment-status-control">
 
+    <label>Update Payment Status</label>
+
+    <select class="payment-status">
+        <option value="Pending" ${paymentStatus === "Pending" ? "selected" : ""}>Pending</option>
+        <option value="Verified" ${paymentStatus === "Verified" ? "selected" : ""}>Verified</option>
+        <option value="Rejected" ${paymentStatus === "Rejected" ? "selected" : ""}>Rejected</option>
+    </select>
+
+    <button class="update-payment-btn"
+        onclick="updatePaymentStatus(${orderId}, this)">
+        ✓ Update Payment
+    </button>
+
+</div>
                 <div class="order-status-control">
 
                     <label>Update Order Status</label>
@@ -315,7 +331,50 @@ function updateOrderStatus(orderId, button) {
         button.textContent = "✓ Update Status";
     });
 }
+// Update payment status in database
+function updatePaymentStatus(orderId, button) {
+    const orderCard = button.closest(".order-card");
+    const statusSelect = orderCard.querySelector(".payment-status");
+    const newStatus = statusSelect.value;
 
+    if (newStatus === "Verified") {
+        const confirmPayment = confirm(
+            "PhonePe lo payment verify chesారా?"
+        );
+
+        if (!confirmPayment) return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    fetch(`${API_URL}/orders/${orderId}/payment`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + sessionStorage.getItem("adminToken")
+        },
+        body: JSON.stringify({
+            payment_status: newStatus
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Payment status update failed");
+        }
+        return response.json();
+    })
+    .then(() => {
+        alert("Payment status updated successfully!");
+        loadOrders();
+    })
+    .catch(error => {
+        console.error("Payment Status Error:", error);
+        alert("Unable to update payment status.");
+        button.disabled = false;
+        button.textContent = "✓ Update Payment";
+    });
+}
 // Send WhatsApp status update
 function sendStatusWhatsApp(phone, orderId, button) {
     const orderCard = button.closest(".order-card");
