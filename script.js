@@ -1260,3 +1260,53 @@ if (oldSubscription) {
         alert("Unable to enable notifications. Please try again.");
     }
 }
+// SHOW UPI QR WHEN UPI IS SELECTED
+document.addEventListener("DOMContentLoaded", () => {
+
+    const upiDetails = document.getElementById("upiPaymentDetails");
+
+    const paymentOptions = document.querySelectorAll(
+        'input[name="paymentMethod"]'
+    );
+
+    function updatePaymentDisplay() {
+
+        const selected = document.querySelector(
+            'input[name="paymentMethod"]:checked'
+        );
+
+        upiDetails.hidden = !selected || selected.value !== "UPI";
+
+    }
+
+    paymentOptions.forEach(option => {
+        option.addEventListener("change", updatePaymentDisplay);
+    });
+
+    updatePaymentDisplay();
+
+});
+// CHICKBITE UPI QR DISPLAY
+function setupUpiPayment() {
+    const upiDetails = document.getElementById("upiPaymentDetails");
+
+    if (!upiDetails) return;
+
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(option => {
+        option.addEventListener("change", function () {
+            upiDetails.hidden = this.value !== "UPI";
+        });
+    });
+
+    const selected = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    );
+
+    upiDetails.hidden = !selected || selected.value !== "UPI";
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupUpiPayment);
+} else {
+    setupUpiPayment();
+}
