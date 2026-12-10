@@ -706,7 +706,16 @@ if (sendOrderBtn) {
         }
 
         const paymentMethod = selectedPayment.value;
+if (paymentMethod === "UPI") {
+    const transactionId = document
+        .getElementById("upiTransactionId")
+        .value.trim();
 
+    if (!transactionId) {
+        alert("Please enter your UPI Transaction ID!");
+        return;
+    }
+}
         const paymentText = paymentMethod === "COD"
             ? "Cash on Delivery"
             : "UPI Payment";
@@ -786,7 +795,10 @@ if (sendOrderBtn) {
                 customer_address: address,
                 items: cart,
                 total_amount: grandTotal,
-                payment_method: paymentText
+                payment_method: paymentText,
+                upi_transaction_id: paymentMethod === "UPI"
+    ? document.getElementById("upiTransactionId").value.trim()
+    : null
 
             })
 

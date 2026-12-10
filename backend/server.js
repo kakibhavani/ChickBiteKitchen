@@ -817,13 +817,14 @@ app.post("/api/orders", (req, res) => {
         customer_address,
         items,
         total_amount,
-        payment_method
+        payment_method,
+        upi_transaction_id
     } = req.body;
 
     const sql = `
         INSERT INTO orders
-        (customer_name, customer_phone, customer_address, items, total_amount, payment_method)
-        VALUES (?, ?, ?, ?, ?, ?)
+        (customer_name, customer_phone, customer_address, items, total_amount, payment_method, upi_transaction_id)
+VALUES (?, ?, ?, ?, ?, ?, ?)
     `;
 
     db.query(sql, [
@@ -832,7 +833,8 @@ app.post("/api/orders", (req, res) => {
         customer_address,
         JSON.stringify(items),
         total_amount,
-        payment_method
+        payment_method,
+            upi_transaction_id
     ], (err, result) => {
         if (err) {
             console.log(err);
