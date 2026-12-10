@@ -887,7 +887,11 @@ function displayTrackedOrder(order, result, notify = true) {
     const status = document.createElement("p");
     const currentStatus = order.order_status || "Pending";
     status.textContent = `Current Status: ${currentStatus}`;
+const paymentStatus = document.createElement("p");
+const currentPaymentStatus = order.payment_status || "Pending";
 
+paymentStatus.textContent =
+    `Payment Status: ${currentPaymentStatus}`;
     const statusKey = `chickbiteOrderStatus_${order.id}`;
     const previousStatus = localStorage.getItem(statusKey);
 
@@ -899,7 +903,7 @@ function displayTrackedOrder(order, result, notify = true) {
     }
 
     localStorage.setItem(statusKey, currentStatus);
-    result.replaceChildren(heading, status);
+    result.replaceChildren(heading, status, paymentStatus);;
 }
 
 // AUTOMATIC ORDER STATUS CHECK
