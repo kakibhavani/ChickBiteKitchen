@@ -198,7 +198,10 @@ function loadOrders() {
                         <span>Payment Method</span>
                         <strong>${escapeHTML(order.payment_method || "N/A")}</strong>
                     </div>
-
+<div>
+    <span>UPI Transaction ID</span>
+    <strong>${escapeHTML(order.upi_transaction_id || "N/A")}</strong>
+</div>
                     <div class="order-total">
                         <span>Total Amount</span>
                         <strong>₹${Number(order.total_amount || 0).toFixed(2)}</strong>
