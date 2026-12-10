@@ -56,6 +56,22 @@ db.query(`
         console.log("Push Subscription Table Ready!");
     }
 });
+// CREATE ADMIN PUSH SUBSCRIPTIONS TABLE
+db.query(`
+    CREATE TABLE IF NOT EXISTS admin_push_subscriptions (
+        id BIGINT AUTO_INCREMENT PRIMARY KEY,
+        endpoint VARCHAR(512) NOT NULL UNIQUE,
+        p256dh VARCHAR(255) NOT NULL,
+        auth VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+`, (err) => {
+    if (err) {
+        console.log("Admin Push Table Error:", err.message);
+    } else {
+        console.log("Admin Push Subscription Table Ready!");
+    }
+});
 // Test database connection
 db.getConnection((err, connection) => {
     if (err) {
@@ -752,6 +768,48 @@ app.put("/api/orders/:id", verifyAdminToken, (req, res) => {
         );
     });
 });
+// SAVE ADMIN PHONE PUSH SUBSCRIPTION
+app.post("/api/admin/push/subscribe", verifyAdminToken, (req, res) => {
+    const { subscription } = req.body;
+
+    if (
+        !subscription ||
+        !subscription.endpoint ||
+        !subscription.keys ||
+        !subscription.keys.p256dh ||
+        !subscription.keys.auth
+    ) {
+        return res.status(400).json({
+            message: "Invalid push subscription"
+        });
+    }
+
+    const sql = `
+        INSERT INTO admin_push_subscriptions
+        (endpoint, p256dh, auth)
+        VALUES (?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+        p256dh = VALUES(p256dh),
+        auth = VALUES(auth)
+    `;
+
+    db.query(sql, [
+        subscription.endpoint,
+        subscription.keys.p256dh,
+        subscription.keys.auth
+    ], (err) => {
+        if (err) {
+            console.log("Admin Push Save Error:", err.message);
+            return res.status(500).json({
+                message: "Unable to save admin notification"
+            });
+        }
+
+        res.json({
+            message: "Admin notifications enabled successfully"
+        });
+    });
+});
 app.post("/api/orders", (req, res) => {
     const {
         customer_name,
@@ -781,9 +839,51 @@ app.post("/api/orders", (req, res) => {
             return res.status(500).json({ message: "Order save failed" });
         }
 
+               const newOrderId = result.insertId;
+
+        // Send new order alert to admin phones
+        db.query(
+            "SELECT * FROM admin_push_subscriptions",
+            (pushErr, subscriptions) => {
+                if (pushErr) {
+                    console.log("Admin Push Fetch Error:", pushErr.message);
+                } else {
+                    subscriptions.forEach(sub => {
+                        const pushSubscription = {
+                            endpoint: sub.endpoint,
+                            keys: {
+                                p256dh: sub.p256dh,
+                                auth: sub.auth
+                            }
+                        };
+
+                        webpush.sendNotification(
+                            pushSubscription,
+                            JSON.stringify({
+                                title: "🍗 New ChickBite Order!",
+                                body: `Order #${newOrderId} | Amount: ₹${total_amount}`,
+                                orderId: newOrderId,
+                                url: "/admin-login.html"
+                            })
+                        ).catch(error => {
+                            console.log("Admin Push Send Error:", error.statusCode);
+
+                            if (error.statusCode === 404 || error.statusCode === 410) {
+                                db.query(
+                                    "DELETE FROM admin_push_subscriptions WHERE id = ?",
+                                    [sub.id]
+                                );
+                            }
+                        });
+                    });
+                }
+            }
+        );
+
+        // Order success response
         res.status(201).json({
             message: "Order saved successfully!",
-            orderId: result.insertId
+            orderId: newOrderId
         });
     });
 });

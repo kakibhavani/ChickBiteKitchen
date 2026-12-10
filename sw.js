@@ -10,7 +10,7 @@ self.addEventListener("push", (event) => {
         icon: "/favicon.ico",
         badge: "/favicon.ico",
         data: {
-            url: "/",
+            url: data.url || "/",
             orderId: data.orderId
         }
     };
@@ -23,7 +23,9 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
     event.notification.close();
 
+    const targetUrl = event.notification.data?.url || "/";
+
     event.waitUntil(
-        clients.openWindow("/")
+        clients.openWindow(targetUrl)
     );
 });

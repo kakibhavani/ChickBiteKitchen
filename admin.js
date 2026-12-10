@@ -1,9 +1,72 @@
 
 const API_URL = "https://chickbitekitchen.onrender.com/api";
-// Load orders when dashboard opens
+const ADMIN_PUSH_PUBLIC_KEY = "BBBZEm8POzxm3hPIuGnJfUjHQvW6GhlLkVbGseh6RzpDRATmeRB5i_c-IEpA15pz-878kYHAB9HoxL9sWcOq8Xc";
+
+function adminUrlBase64ToUint8Array(base64) {
+    const rawData = atob(base64);
+    return Uint8Array.from(
+        [...rawData].map(char => char.charCodeAt(0))
+    );
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("enableAdminPushBtn");
+
+    if (button) {
+        button.addEventListener("click", enableAdminPushNotifications);
+    }
+
     loadOrders();
 });
+
+async function enableAdminPushNotifications() {
+    try {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+            alert("Push notifications are not supported.");
+            return;
+        }
+
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            alert("Please allow notifications.");
+            return;
+        }
+
+        const registration = await navigator.serviceWorker.register("/sw.js");
+
+        let subscription = await registration.pushManager.getSubscription();
+
+if (!subscription) {
+    subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: adminUrlBase64ToUint8Array(ADMIN_PUSH_PUBLIC_KEY)
+    });
+}
+
+        const response = await fetch(`${API_URL}/admin/push/subscribe`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + sessionStorage.getItem("adminToken")
+            },
+            body: JSON.stringify({ subscription })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Subscription failed");
+        }
+
+        alert("New Order Alerts Enabled! 🍗");
+
+    } catch (error) {
+        console.error("Admin Push Error:", error);
+        alert("Unable to enable alerts. Please try again.");
+    }
+}
+
 
 // Load all customer orders
 function loadOrders() {
