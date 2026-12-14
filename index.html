@@ -96,7 +96,7 @@
 
         <div class="food-image">
             <img
-                src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=1000&q=85"
+                src="hero-food.png"
                 alt="Spicy chicken wings"
             >
         </div>
@@ -116,29 +116,30 @@
 </section>
 
 <!-- FEATURES -->
+
 <section class="features" id="about">
 
     <div class="feature">
         <span>🍗</span>
         <div>
             <h3>Freshly Prepared</h3>
-            <p>Made fresh for every order</p>
+            <p>Every order is prepared fresh with quality ingredients.</p>
         </div>
     </div>
 
     <div class="feature">
         <span>🌶️</span>
         <div>
-            <h3>Andhra Spice</h3>
-            <p>Bold and authentic flavours</p>
+            <h3>Authentic Andhra Spice</h3>
+            <p>Enjoy bold and spicy flavours inspired by Andhra cuisine.</p>
         </div>
     </div>
 
     <div class="feature">
         <span>❤️</span>
         <div>
-            <h3>Made with Love</h3>
-            <p>Quality in every bite</p>
+            <h3>Homemade with Love</h3>
+            <p>Home-style cooking with fresh ingredients and care.</p>
         </div>
     </div>
 
@@ -372,24 +373,42 @@
                 </div>
 
                 
-                <div id="upiPaymentDetails" hidden>
-    <h3>Pay using UPI</h3>
-    <p>Scan this QR code using PhonePe, Google Pay or Paytm.</p>
+                
+<div id="upiPaymentDetails" hidden>
+    <h3>Pay using PhonePe</h3>
 
-    <img src="upi-qr.png"
-    
-         alt="ChickBite Kitchen UPI QR Code"
-         style="width:220px; max-width:100%;">
-<div class="form-group">
-    <label for="upiTransactionId">UPI Transaction ID</label>
-    <input
-        type="text"
-        id="upiTransactionId"
-        placeholder="Enter payment transaction ID">
-</div>
+    <p>Click below to pay directly using your UPI app.</p>
+
+    <a
+        id="phonePePayBtn"
+        class="checkout-btn"
+        href="#"
+        target="_blank"
+        rel="noopener"
+    >
+        📱 Pay with PhonePe
+    </a>
+
+    <p>Or scan this QR code:</p>
+
+    <img
+        src="upi-qr.png"
+        alt="ChickBite Kitchen UPI QR Code"
+        style="width:220px; max-width:100%;"
+    >
+
+    <div class="form-group">
+        <label for="upiTransactionId">UPI Transaction ID</label>
+        <input
+            type="text"
+            id="upiTransactionId"
+            placeholder="Enter payment transaction ID"
+        >
+    </div>
+
     <p>Please pay the exact order amount.</p>
 </div>
-            </div>
+
 
             <button type="button" class="checkout-btn" id="sendOrderBtn">
                 Confirm Order on WhatsApp →

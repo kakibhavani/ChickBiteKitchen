@@ -102,6 +102,8 @@ function toggleFavorite(id, button) {
 
 // GLOBAL CART DATA
 let cart = [];
+// CHICKBITE KITCHEN UPI ID
+const CHICKBITE_UPI_ID = "7780277850@ybl";
 let deliveryCharge = 0;
 
 let customerLatitude = "";
@@ -727,7 +729,18 @@ if (paymentMethod === "UPI") {
         );
 
         const grandTotal = total + deliveryCharge;
+        
+// UPDATE PHONEPE PAYMENT LINK
+const phonePePayBtn = document.getElementById("phonePePayBtn");
 
+if (phonePePayBtn) {
+    phonePePayBtn.href =
+        `upi://pay?pa=${encodeURIComponent(CHICKBITE_UPI_ID)}` +
+        `&pn=${encodeURIComponent("ChickBite Kitchen")}` +
+        `&am=${grandTotal.toFixed(2)}` +
+        `&cu=INR` +
+        `&tn=${encodeURIComponent("ChickBite Kitchen Order")}`;
+}
         // BUILD WHATSAPP MESSAGE
         let message = `🍗 *NEW ORDER - CHICKBITE KITCHEN*\n\n`;
 

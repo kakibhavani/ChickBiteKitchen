@@ -232,31 +232,32 @@ button, input, textarea, select {
 }
 
 .hero-visual {
-    width: min(43%, 470px);
+    width: min(50%, 550px);
     position: relative;
     z-index: 2;
 }
 
 .food-image {
     width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    padding: 12px;
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    padding: 8px;
     border: 2px solid #793510;
     box-shadow: 0 0 75px #ff6b1a35;
-    animation: floatFood 5s ease-in-out infinite;
+    animation: floatFood 4s ease-in-out infinite;
+    overflow: hidden;
 }
 
 .food-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
+    object-fit: contain;
+    border-radius: 24px;
+    display: block;
 }
-
 @keyframes floatFood {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    50% { transform: translateY(-18px); }
 }
 
 .floating-tag {
@@ -305,36 +306,54 @@ button, input, textarea, select {
 
 /* FEATURES */
 
+
 .features {
-    padding: 35px 8%;
+    padding: 40px 8%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    background: #171717;
+    gap: 20px;
+    background: #101010;
     border-top: 1px solid #292929;
     border-bottom: 1px solid #292929;
 }
 
 .feature {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    gap: 15px;
-    padding: 10px;
+    gap: 16px;
+    padding: 22px 18px;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+    border-color: var(--orange);
+    box-shadow: 0 8px 25px #ff6b1a20;
 }
 
 .feature > span {
-    font-size: 32px;
+    font-size: 34px;
+    min-width: 42px;
+    text-align: center;
 }
 
 .feature h3 {
     font-size: 14px;
+    color: #fff;
+    margin: 0;
 }
 
 .feature p {
     color: var(--muted);
     font-size: 12px;
-    margin-top: 5px;
+    line-height: 1.6;
+    margin-top: 7px;
 }
+
 
 /* SECTION HEADINGS */
 
