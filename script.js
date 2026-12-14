@@ -7,55 +7,56 @@
 const whatsappNumber = "7780277850";
 const API_BASE_URL = "https://chickbitekitchen.onrender.com";
 const PUSH_PUBLIC_KEY = "BBBZEm8POzxm3hPIuGnJfUjHQvW6GhlLkVbGseh6RzpDRATmeRB5i_c-IEpA15pz-878kYHAB9HoxL9sWcOq8Xc";
+
 // FOOD MENU
 const products = [
     {
         id: 1,
-        name: "Classic Chicken Soup",
-        category: "Soup",
-        price: 59,
-        description: "Warm and flavourful chicken soup.",
-        image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
+        name: "Chicken Wings",
+        category: "Wings",
+        price: 89,
+        description: "Crispy and spicy chicken wings.",
+        image: "chicken wings.png"
     },
     {
         id: 2,
-        name: "Spicy Chicken Soup",
-        category: "Soup",
-        price: 69,
-        description: "Andhra-style spicy chicken soup.",
-        image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
+        name: "Chicken Roll",
+        category: "Rolls",
+        price: 59,
+        description: "Juicy chicken wrapped in a tasty roll.",
+        image: "chicken rolls.png"
     },
     {
         id: 3,
-        name: "Classic Chicken Roll",
+        name: "Egg Roll",
         category: "Rolls",
-        price: 89,
-        description: "Juicy chicken wrapped in a tasty roll.",
-        image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600"
+        price: 39,
+        description: "Fresh and delicious egg roll.",
+        image: "Egg rolls.png"
     },
     {
         id: 4,
-        name: "Spicy Chicken Roll",
-        category: "Rolls",
-        price: 99,
-        description: "A delicious roll with Andhra spice.",
-        image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600"
+        name: "Chicken Soup",
+        category: "Soup",
+        price: 59,
+        description: "Hot and flavourful chicken soup.",
+        image: "chicken soup.png"
     },
     {
         id: 5,
-        name: "Crispy Chicken Wings",
-        category: "Wings",
-        price: 129,
-        description: "Crispy and tasty chicken wings.",
-        image: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600"
+        name: "Chicken Sandwich",
+        category: "Sandwich",
+        price: 49,
+        description: "Tasty chicken sandwich.",
+        image: "chicken sandwich.png"
     },
     {
         id: 6,
-        name: "Spicy Masala Wings",
-        category: "Wings",
-        price: 149,
-        description: "Chicken wings with bold spicy masala.",
-        image: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600"
+        name: "Veg Sandwich",
+        category: "Sandwich",
+        price: 39,
+        description: "Fresh and delicious vegetable sandwich.",
+        image: "veg sandwich.png"
     }
 ];
 
