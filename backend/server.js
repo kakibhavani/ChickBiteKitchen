@@ -902,6 +902,19 @@ app.post("/api/admin/push/subscribe", verifyAdminToken, (req, res) => {
     });
 });
 app.post("/api/orders", (req, res) => {
+        // CHECK BUSINESS HOURS (INDIA TIME)
+    const indiaTime = new Date().toLocaleString("en-US", {
+        timeZone: "Asia/Kolkata"
+    });
+
+    const currentTime = new Date(indiaTime);
+    const currentHour = currentTime.getHours();
+
+    if (currentHour < 16 || currentHour >= 22) {
+        return res.status(403).json({
+            message: "ChickBite Kitchen is closed. Ordering hours are 4:00 PM to 10:00 PM."
+        });
+    }
     const {
         customer_name,
         customer_phone,

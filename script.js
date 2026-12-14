@@ -155,6 +155,18 @@ if (cartOverlay) {
 document.querySelectorAll('a[href="#cart"]').forEach(link => {
     link.addEventListener("click", function(event) {
         event.preventDefault();
+        // CHECK BUSINESS HOURS (4 PM - 10 PM IST)
+const indiaTime = new Date().toLocaleString("en-US", {
+    timeZone: "Asia/Kolkata"
+});
+
+const currentTime = new Date(indiaTime);
+const currentHour = currentTime.getHours();
+
+if (currentHour < 16 || currentHour >= 22) {
+    alert("Sorry! ChickBite Kitchen is currently closed. Our ordering hours are 4:00 PM to 10:00 PM, Monday to Sunday. Please order during business hours. ❤️");
+    return;
+}
         openCartDrawer();
     });
 });
