@@ -2620,3 +2620,17 @@ body.cart-open {
     color: var(--white);
     font-size: 16px;
 }
+/* BUSINESS OPEN / CLOSED STATUS */
+.business-status {
+    font-weight: 700;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.business-status.open {
+    color: #22c55e;
+}
+
+.business-status.closed {
+    color: #ff5555;
+}

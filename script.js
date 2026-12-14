@@ -1351,3 +1351,30 @@ if (document.readyState === "loading") {
 } else {
     setupUpiPayment();
 }
+// ==========================================
+// BUSINESS OPEN / CLOSED STATUS
+// ==========================================
+
+function updateBusinessStatus() {
+    const status = document.getElementById("businessStatus");
+
+    if (!status) return;
+
+    const indiaTime = new Date().toLocaleString("en-US", {
+        timeZone: "Asia/Kolkata"
+    });
+
+    const currentTime = new Date(indiaTime);
+    const hour = currentTime.getHours();
+
+    if (hour >= 16 && hour < 22) {
+        status.textContent = "🟢 OPEN NOW – Accepting Orders!";
+        status.className = "business-status open";
+    } else {
+        status.textContent = "🔴 CLOSED – Opens at 4:00 PM";
+        status.className = "business-status closed";
+    }
+}
+
+updateBusinessStatus();
+setInterval(updateBusinessStatus, 60000);
