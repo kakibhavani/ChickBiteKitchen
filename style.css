@@ -2594,3 +2594,29 @@ body.cart-open {
     text-align: center;
     color: #fff;
 }
+/* BUSINESS HOURS */
+.business-hours {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid rgba(255, 107, 26, 0.35);
+    border-radius: 14px;
+    background: rgba(255, 107, 26, 0.06);
+    text-align: center;
+}
+
+.business-hours h3 {
+    color: var(--orange);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.business-hours p {
+    color: var(--muted);
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.business-hours strong {
+    color: var(--white);
+    font-size: 16px;
+}
