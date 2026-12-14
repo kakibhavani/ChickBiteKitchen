@@ -664,8 +664,8 @@ app.get("/api/track-order/:id", (req, res) => {
     }
 
     const sql = `
-        SELECT id, order_status
-        FROM orders
+        SELECT id, order_status, payment_status
+FROM orders
         WHERE id = ?
     `;
 
@@ -687,7 +687,7 @@ app.get("/api/track-order/:id", (req, res) => {
         res.json(results[0]);
     });
 });
-// UPDATE PAYMENT STATUS
+// UPDATE PAYMENT STATUS + SEND CUSTOMER PUSH
 app.put("/api/orders/:id/payment", verifyAdminToken, (req, res) => {
     const orderId = req.params.id;
     const { payment_status } = req.body;
@@ -720,10 +720,63 @@ app.put("/api/orders/:id/payment", verifyAdminToken, (req, res) => {
             });
         }
 
-        res.json({
-            success: true,
-            message: "Payment status updated successfully"
-        });
+        // Notify customer only when payment is verified
+        if (payment_status !== "Verified") {
+            return res.json({
+                success: true,
+                message: "Payment status updated successfully"
+            });
+        }
+
+        db.query(
+            "SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE order_id = ?",
+            [orderId],
+            async (subError, subscriptions) => {
+
+                if (subError) {
+                    console.log("Payment Push Fetch Error:", subError);
+                } else {
+                    const payload = JSON.stringify({
+                        title: "Payment Verified! 🎉",
+                        body: `Your ChickBite Kitchen Order #${orderId} payment has been verified.`,
+                        orderId: orderId,
+                        payment_status: "Verified"
+                    });
+
+                    for (const sub of subscriptions) {
+                        try {
+                            await webpush.sendNotification({
+                                endpoint: sub.endpoint,
+                                keys: {
+                                    p256dh: sub.p256dh,
+                                    auth: sub.auth
+                                }
+                            }, payload);
+                        } catch (pushError) {
+                            console.log(
+                                "Payment Push Error:",
+                                pushError.statusCode
+                            );
+
+                            if (
+                                pushError.statusCode === 404 ||
+                                pushError.statusCode === 410
+                            ) {
+                                db.query(
+                                    "DELETE FROM push_subscriptions WHERE endpoint = ?",
+                                    [sub.endpoint]
+                                );
+                            }
+                        }
+                    }
+                }
+
+                res.json({
+                    success: true,
+                    message: "Payment verified successfully"
+                });
+            }
+        );
     });
 });
 // UPDATE CUSTOMER ORDER STATUS + SEND PUSH NOTIFICATION
