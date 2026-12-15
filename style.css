@@ -2634,3 +2634,16 @@ body.cart-open {
 .business-status.closed {
     color: #ff5555;
 }
+/* ANAKAPALLI LOCATION BADGE */
+.location-badge {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 10px 16px;
+    background: rgba(255, 107, 26, 0.10);
+    border: 1px solid var(--orange);
+    border-radius: 30px;
+    color: var(--orange);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
