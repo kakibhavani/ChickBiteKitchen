@@ -540,26 +540,26 @@ if (deliveryDistance) {
 
         } else if (distance <= 3) {
 
-            deliveryCharge = 20;
+            deliveryCharge = 10;
 
             if (deliveryMessage) {
-                deliveryMessage.textContent = "Delivery Charge: ₹20";
+                deliveryMessage.textContent = "Delivery Charge: ₹10";
             }
 
         } else if (distance <= 5) {
 
-            deliveryCharge = 30;
+            deliveryCharge = 15;
 
             if (deliveryMessage) {
-                deliveryMessage.textContent = "Delivery Charge: ₹30";
+                deliveryMessage.textContent = "Delivery Charge: ₹15";
             }
 
         } else if (distance <= 10) {
 
-            deliveryCharge = 40;
+            deliveryCharge = 25;
 
             if (deliveryMessage) {
-                deliveryMessage.textContent = "Delivery Charge: ₹40";
+                deliveryMessage.textContent = "Delivery Charge: ₹25";
             }
 
         } else {
