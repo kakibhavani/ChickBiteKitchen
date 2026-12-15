@@ -2692,3 +2692,7 @@ body.cart-open {
     background: white;
     border-radius: 12px;
 }
+#upiPaymentDetails #phonePePayBtn {
+    margin-top: 30px;
+    display: block;
+}
