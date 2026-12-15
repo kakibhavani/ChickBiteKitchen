@@ -524,68 +524,80 @@ if (menuToggle && navLinks) {
 // DELIVERY DISTANCE AND CHARGES
 // ==========================================
 
-if (deliveryDistance) {
+// ==========================================
+// AUTOMATIC GPS DELIVERY DISTANCE
+// ==========================================
 
-    deliveryDistance.addEventListener("change", function () {
+let actualDeliveryDistance = null;
 
-        const distance = Number(this.value);
+const KITCHEN_LATITUDE = 17.6967564;
+const KITCHEN_LONGITUDE = 83.0087677;
 
-        if (!distance) {
+function calculateDeliveryDistance(lat1, lon1, lat2, lon2) {
 
-            deliveryCharge = 0;
+    const R = 6371;
 
-            if (deliveryMessage) {
-                deliveryMessage.textContent = "";
-            }
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
 
-        } else if (distance <= 3) {
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) ** 2;
 
-            deliveryCharge = 10;
+    return R * 2 * Math.atan2(
+        Math.sqrt(a),
+        Math.sqrt(1 - a)
+    );
+}
 
-            if (deliveryMessage) {
-                deliveryMessage.textContent = "Delivery Charge: ₹10";
-            }
+function updateDeliveryCharge() {
 
-        } else if (distance <= 5) {
+    if (!customerLatitude || !customerLongitude) {
+        return;
+    }
 
-            deliveryCharge = 15;
+    actualDeliveryDistance = calculateDeliveryDistance(
+        KITCHEN_LATITUDE,
+        KITCHEN_LONGITUDE,
+        Number(customerLatitude),
+        Number(customerLongitude)
+    );
 
-            if (deliveryMessage) {
-                deliveryMessage.textContent = "Delivery Charge: ₹15";
-            }
+    if (actualDeliveryDistance > 10) {
 
-        } else if (distance <= 10) {
+        deliveryCharge = 0;
 
-            deliveryCharge = 25;
+        deliveryMessage.textContent =
+            "Sorry! Delivery is not available beyond 10 KM.";
 
-            if (deliveryMessage) {
-                deliveryMessage.textContent = "Delivery Charge: ₹25";
-            }
+        deliveryMessage.style.color = "#ff4444";
 
-        } else {
+    } else if (actualDeliveryDistance <= 3) {
 
-            deliveryCharge = 0;
+        deliveryCharge = 10;
 
-            if (deliveryMessage) {
-                deliveryMessage.textContent =
-                    "Sorry! Delivery is not available above 10 KM.";
+    } else if (actualDeliveryDistance <= 5) {
 
-                deliveryMessage.style.color = "#ff4444";
-            }
+        deliveryCharge = 15;
 
-            displayCart();
-            return;
+    } else {
 
-        }
+        deliveryCharge = 25;
 
-        if (deliveryMessage) {
-            deliveryMessage.style.color = "#ff7a00";
-        }
+    }
 
-        displayCart();
+    if (actualDeliveryDistance <= 10) {
 
-    });
+        deliveryMessage.textContent =
+            `Distance: ${actualDeliveryDistance.toFixed(2)} KM | Delivery Charge: ₹${deliveryCharge}`;
 
+        deliveryMessage.style.color = "#ff7a00";
+
+    }
+
+    displayCart();
 }
 
 
@@ -621,7 +633,7 @@ if (getLocationBtn) {
 
                 customerLatitude = position.coords.latitude;
                 customerLongitude = position.coords.longitude;
-
+updateDeliveryCharge();
                 if (locationStatus) {
                     locationStatus.textContent =
                         "✅ Location captured successfully!";
@@ -695,27 +707,28 @@ if (sendOrderBtn) {
 
         }
 
-        // CHECK DELIVERY DISTANCE
-        const selectedDistance = Number(
-            deliveryDistance ? deliveryDistance.value : 0
-        );
+        
 
-        if (!selectedDistance) {
+        // CHECK ACTUAL GPS DELIVERY DISTANCE
 
-            alert("Please select your delivery distance!");
-            return;
+if (
+    customerLatitude === "" ||
+    customerLongitude === "" ||
+    actualDeliveryDistance === null
+) {
+    alert("Please share your current location first!");
+    return;
+}
 
-        }
+if (actualDeliveryDistance > 10) {
 
-        if (selectedDistance > 10) {
+    alert(
+        "Sorry! We currently deliver only within 10 KM of ChickBite Kitchen."
+    );
 
-            alert(
-                "Sorry! We deliver only within 10 KM of ChickBite Kitchen."
-            );
+    return;
 
-            return;
-
-        }
+}
 
         // CHECK PAYMENT METHOD
         const selectedPayment = document.querySelector(
@@ -818,6 +831,8 @@ if (paymentMethod === "UPI") {
                 customer_name: name,
                 customer_phone: phone,
                 customer_address: address,
+                customer_latitude: customerLatitude,
+                customer_longitude: customerLongitude,
                 items: cart,
                 total_amount: grandTotal,
                 payment_method: paymentText,

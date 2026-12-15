@@ -916,14 +916,53 @@ app.post("/api/orders", (req, res) => {
         });
     }
     const {
-        customer_name,
-        customer_phone,
-        customer_address,
-        items,
-        total_amount,
-        payment_method,
-        upi_transaction_id
-    } = req.body;
+    customer_name,
+    customer_phone,
+    customer_address,
+    customer_latitude,
+    customer_longitude,
+    items,
+    total_amount,
+    payment_method,
+    upi_transaction_id
+} = req.body;
+
+// SERVER-SIDE GPS DISTANCE CHECK
+const lat = Number(customer_latitude);
+const lon = Number(customer_longitude);
+
+if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    lat < -90 || lat > 90 ||
+    lon < -180 || lon > 180
+) {
+    return res.status(400).json({
+        message: "Please share a valid delivery location."
+    });
+}
+
+const kitchenLat = 17.6967564;
+const kitchenLon = 83.0087677;
+
+const R = 6371;
+const dLat = (lat - kitchenLat) * Math.PI / 180;
+const dLon = (lon - kitchenLon) * Math.PI / 180;
+
+const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(kitchenLat * Math.PI / 180) *
+    Math.cos(lat * Math.PI / 180) *
+    Math.sin(dLon / 2) ** 2;
+
+const serverDistance =
+    R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+if (serverDistance > 10) {
+    return res.status(403).json({
+        message: "Sorry! Delivery is available only within 10 KM."
+    });
+}
 
     const sql = `
         INSERT INTO orders

@@ -340,21 +340,12 @@
             <p id="locationStatus"></p>
 
             <div class="form-group">
-                <label for="deliveryDistance">
-                    Select Your Delivery Distance
-                </label>
+    <label>📍 Your Delivery Distance</label>
 
-                <select id="deliveryDistance">
-                    <option value="">Select Distance</option>
-                    <option value="2">0–3 KM</option>
-                    <option value="4">3–5 KM</option>
-                    <option value="7">5–10 KM</option>
-                    <option value="11">Above 10 KM</option>
-                </select>
-
-                <p id="deliveryMessage"></p>
-            </div>
-
+    <p id="deliveryMessage">
+        Please share your current location to check delivery availability.
+    </p>
+</div>
             <div class="form-group payment-group">
                 <label>Select Payment Method</label>
 
@@ -377,6 +368,7 @@
                 
                 
 <div id="upiPaymentDetails" hidden>
+
     <h3>Pay using PhonePe</h3>
 
     <p>Click below to pay directly using your UPI app.</p>
@@ -391,13 +383,17 @@
         📱 Pay with PhonePe
     </a>
 
-    <p>Or scan this QR code:</p>
+    <div class="qr-payment-section">
 
-    <img
-        src="upi-qr.png"
-        alt="ChickBite Kitchen UPI QR Code"
-        style="width:220px; max-width:100%;"
-    >
+        <p class="qr-heading">OR SCAN THIS QR CODE</p>
+
+        <img
+            src="upi-qr.png"
+            alt="ChickBite Kitchen UPI QR Code"
+            class="upi-qr-image"
+        >
+
+    </div>
 
     <div class="form-group">
         <label for="upiTransactionId">UPI Transaction ID</label>
