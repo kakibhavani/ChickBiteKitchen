@@ -2696,3 +2696,22 @@ body.cart-open {
     margin-top: 30px;
     display: block;
 }
+/* CONTINUE SHOPPING BUTTON */
+.continue-shopping-btn {
+    width: 100%;
+    padding: 13px 18px;
+    margin-bottom: 12px;
+    background: transparent;
+    color: #ff8c00;
+    border: 1px solid #ff8c00;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.continue-shopping-btn:hover {
+    background: #ff8c00;
+    color: #141414;
+}

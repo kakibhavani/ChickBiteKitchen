@@ -147,7 +147,18 @@ function closeCartDrawer() {
 if (closeCartBtn) {
     closeCartBtn.addEventListener("click", closeCartDrawer);
 }
+// CONTINUE SHOPPING BUTTON
+const continueShoppingBtn = document.getElementById("continueShoppingBtn");
 
+if (continueShoppingBtn) {
+    continueShoppingBtn.addEventListener("click", function () {
+        closeCartDrawer();
+
+        document.getElementById("menu")?.scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+}
 if (cartOverlay) {
     cartOverlay.addEventListener("click", closeCartDrawer);
 }
